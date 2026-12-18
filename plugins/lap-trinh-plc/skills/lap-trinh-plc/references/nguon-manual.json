@@ -1,0 +1,37 @@
+{
+  "ghi_chu": "Nguồn tải manual. KHÔNG ghi cứng đường link (link hãng hay đổi). AI tìm link trên web, chỉ tải từ tên miền trong 'mien_chinh_hang'. Tên miền khác: hỏi người dùng trước. Trang chia sẻ lại (Scribd, ManualsLib…) mặc định bị chặn vì có thể là bản cũ, bản sửa hoặc vi phạm bản quyền.",
+  "mien_chinh_hang": {
+    "xinje": ["xinje.com"],
+    "mitsubishi": ["mitsubishielectric.com", "mitsubishielectric.co.jp", "mitsubishielectric.eu", "mitsubishielectric.us"],
+    "siemens": ["siemens.com"],
+    "delta": ["deltaww.com"],
+    "omron": ["omron.com", "ia.omron.com", "industrial.omron.eu"],
+    "ls": ["ls-electric.com"],
+    "inovance": ["inovance.com"],
+    "schneider": ["se.com"],
+    "panasonic": ["panasonic.com", "industry.panasonic.com"],
+    "keyence": ["keyence.com"]
+  },
+  "mien_chan": ["scribd.com", "manualslib.com", "manuals.plus", "slideshare.net", "manualsonline.com", "pdfcoffee.com", "dokumen.pub", "studocu.com"],
+  "can_cho_tung_ho_so": {
+    "xinje-xd": [
+      {"ten": "XD/XL Instruction Manual (tập lệnh)", "tu_khoa": "XDXL Instruction Manual", "bat_buoc": true},
+      {"ten": "XD/XL Hardware Manual (phần cứng, model, đấu dây)", "tu_khoa": "XD XL Hardware Manual PD01", "bat_buoc": true},
+      {"ten": "XD/XL Positioning Manual (phát xung)", "tu_khoa": "XDXL Positioning Manual", "khi": "máy có servo/step"},
+      {"ten": "XD/XL/XG Software Manual (XDPPro)", "tu_khoa": "XD XL XG Software Manual PD03"},
+      {"ten": "XD Expansion Modules Manual (analog, mở rộng)", "tu_khoa": "XD Expansion Modules PD04", "khi": "có module mở rộng"},
+      {"ten": "TS HMI Software Manual (TouchWin Pro)", "tu_khoa": "TS HMI Software Manual TouchWin Pro", "khi": "có màn HMI TS"}
+    ],
+    "mitsubishi-fx3u": [
+      {"ten": "FX3S/FX3G/FX3GC/FX3U/FX3UC Programming Manual", "tu_khoa": "JY997D16601", "bat_buoc": true},
+      {"ten": "FX3U Hardware Manual", "tu_khoa": "JY997D16501", "bat_buoc": true},
+      {"ten": "FX3 Positioning Control Manual", "tu_khoa": "JY997D16801", "khi": "máy có servo/step"},
+      {"ten": "FX Data Communication Manual (RS485, Modbus)", "tu_khoa": "JY997D16901", "khi": "có truyền thông"},
+      {"ten": "FX3 Analog Control Manual", "tu_khoa": "JY997D16701", "khi": "có analog/nhiệt độ"}
+    ],
+    "fx3u-trung-quoc-kw3u": [
+      {"ten": "Manual đi kèm PLC (của nhà bán, thường bằng tiếng Trung)", "tu_khoa": "hỏi người dùng: ảnh hoặc PDF đi kèm máy", "bat_buoc": true},
+      {"ten": "Các manual FX3U chính hãng ở trên (phần tập lệnh dùng chung)", "tu_khoa": "JY997D16601"}
+    ]
+  }
+}

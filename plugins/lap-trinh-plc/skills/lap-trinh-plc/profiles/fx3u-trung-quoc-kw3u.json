@@ -1,0 +1,33 @@
+{
+  "id": "fx3u-trung-quoc-kw3u",
+  "ke_thua": "mitsubishi-fx3u",
+  "ten": "FX3U Trung Quốc loại KW3U / KK3U (lập trình bằng GX Works2 / GX Developer)",
+  "hang": "PLC Trung Quốc tương thích FX3U",
+  "muc_tin_cay": "B",
+  "ghi_chu": "CHỈ theo manual KW3U/KK3U (13 trang, ảnh scan). Các loại FX3U Trung Quốc khác (LE3U, FX3U-xxMT board đỏ…) mỗi hãng một khác: xem manual đi kèm máy, hoặc tạo hồ sơ riêng. Số vào/ra phải hỏi người dùng (manual không đủ rõ).",
+  "nguon": {
+    "vung_nho": "KW3U tr.4 (ảnh)",
+    "xung": "KW3U tr.8 (ảnh)",
+    "truyen_thong": "KW3U tr.9–12 (ảnh)"
+  },
+  "model_regex": "",
+  "models": {},
+  "ngo_ra_xung": ["Y0", "Y1", "Y2", "Y3"],
+  "ghi_chu_model": "Loại KW3U/KK3U: Y0, Y1 phát xung tới 200 kHz, Y2, Y3 tới 50 kHz (KW3U tr.8). Đếm tốc độ cao tối đa 20 kHz. Analog trên bo: vào D6030–D6035, ra D7030–D7031 (0–4000 = 0–10 V).",
+  "thiet_bi": {
+    "M":  {"kieu": "bit", "khoang": [[0, 7679], [8000, 8511]], "he_thong_tu": 8000, "giu_khoang": [[500, 999]], "ten": "relay phụ"},
+    "S":  {"kieu": "bit", "max": 4095, "giu_khoang": [[500, 899]], "ten": "bước (STL)"},
+    "C":  {"kieu": "counter", "max": 255, "giu_khoang": [[100, 199], [220, 255]], "w32_tu": 200, "ten": "counter"},
+    "D":  {"kieu": "word", "khoang": [[0, 7999], [8000, 8511]], "he_thong_tu": 8000, "giu_khoang": [[200, 1999]], "ten": "thanh ghi"}
+  },
+  "truc_xung": {
+    "Y0": {"ban": "M8340", "vi_tri": "D8340", "dung": "M8349"},
+    "Y1": {"ban": "M8350", "vi_tri": "D8350", "dung": "M8359"}
+  },
+  "bay_them": [
+    {"mau": "\\bD8349\\b", "muc": "CANH_BAO", "thong_bao": "KW3U gộp thời gian tăng và giảm tốc vào MỘT thanh ghi D8348 (khác FX3U thật: D8348 tăng, D8349 giảm). Nguồn: KW3U tr.6."},
+    {"mau": "^ADPRW\\b", "muc": "CANH_BAO", "thong_bao": "Manual KW3U không ghi lệnh ADPRW. Modbus của KW3U cài bằng D8400/D8401 (cổng 2: D8420/D8421). Gạt về STOP là cổng tự quay về giao thức nạp (KW3U tr.10). Phải thử trên máy thật."},
+    {"mau": "\\bM8410\\b", "muc": "CANH_BAO", "thong_bao": "Manual KW3U in nhầm M8410 (cả hai trường hợp ghi 485-2). Chưa chắc nghĩa, phải thử trên máy."},
+    {"mau": "\\bD60(3[0-5])\\b", "muc": "GOI_Y", "thong_bao": "Analog vào trên bo KW3U: D6030–D6035, 0–4000 ứng với 0–10 V (KW3U tr.10)."}
+  ]
+}

@@ -1,0 +1,31 @@
+# KỊCH BẢN THỬ — <tên máy>
+# Cú pháp: xem phần đầu scripts/mo_phong.py
+QUET 10ms
+NHAN_MS 200ms
+
+# Trạng thái đặt sẵn cho mọi kịch bản: an toàn bình thường (NC = 1), thông số
+DAT X2=1
+
+# Mô hình máy: cảm biến phản hồi theo ngõ ra
+# MO_HINH Y1=1 -> 400ms -> X6=1 X5=0
+# MO_HINH Y1=0 -> 400ms -> X6=0 X5=1
+
+KICH_BAN 1. Chạy bình thường hết một chu trình
+NHAN X0
+CHO 100ms
+# KIEM M20=1
+
+KICH_BAN 2. Dừng khẩn giữa chừng, nhả ra không tự chạy lại
+NHAN X0
+CHO 300ms
+DAT X2=0
+CHO 50ms
+# KIEM Y0=0 Y1=0
+DAT X2=1
+KIEM_SUOT 2s Y0=0
+
+KICH_BAN 3. Mất điện giữa chu trình
+NHAN X0
+CHO 300ms
+MAT_DIEN
+KIEM_SUOT 1s Y0=0

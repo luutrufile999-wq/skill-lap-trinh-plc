@@ -1,0 +1,20 @@
+{
+  "name": "skill-lap-trinh-plc",
+  "owner": {
+    "name": "luutrufile999-wq"
+  },
+  "metadata": {
+    "description": "Skill tiếng Việt cho Claude Code: viết chương trình PLC theo yêu cầu (Xinje XD/XL, Mitsubishi FX3U, FX3U Trung Quốc), tự soát lỗi và mô phỏng.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "lap-trinh-plc",
+      "source": "./plugins/lap-trinh-plc",
+      "description": "Kỹ sư lập trình PLC: khảo sát, cảnh báo an toàn, viết code, tự soát lỗi cú pháp/logic, mô phỏng kịch bản, tải manual chính hãng, tạo HMI TouchWin.",
+      "version": "0.1.0",
+      "category": "automation",
+      "keywords": ["plc", "xinje", "mitsubishi", "fx3u", "xdppro", "gx-works2", "ladder", "hmi", "touchwin", "tieng-viet"]
+    }
+  ]
+}

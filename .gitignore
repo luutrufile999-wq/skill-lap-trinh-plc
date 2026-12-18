@@ -1,0 +1,11 @@
+# Không bao giờ đưa manual hay tài liệu của hãng lên repo
+*.pdf
+tai-lieu-plc/
+_chu/
+# File tạm
+__pycache__/
+*.pyc
+*.dang-tai
+*.lock
+# Project HMI của người dùng (chứa tài nguyên của TouchWin)
+*.xjp

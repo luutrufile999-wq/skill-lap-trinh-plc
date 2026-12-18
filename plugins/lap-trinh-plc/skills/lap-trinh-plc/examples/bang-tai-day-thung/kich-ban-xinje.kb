@@ -1,0 +1,83 @@
+# KỊCH BẢN THỬ — máy băng tải đẩy sản phẩm vào thùng (bản Xinje)
+QUET 10ms
+NHAN_MS 200ms
+
+# An toàn bình thường (NC = 1), xi lanh đang ở gốc, thông số đã cài
+DAT X2=1 X7=1 X5=1 HD0=3 HD1=30
+
+# Mô hình máy
+MO_HINH Y0=1 -> 1s -> X4=1             # băng chạy 1 s thì có sản phẩm tới cảm biến
+MO_HINH Y1=1 -> 400ms -> X6=1 X5=0     # van đẩy ON 0,4 s: xi lanh tới cuối
+MO_HINH Y1=0 -> 400ms -> X6=0 X5=1     # van tắt 0,4 s: xi lanh về gốc
+MO_HINH X6=1 -> X4=0                   # đẩy tới cuối thì sản phẩm rời cảm biến
+
+KICH_BAN 1. Chạy bình thường, đủ 3 sản phẩm thì dừng, bấm Start là thùng mới
+NHAN X0
+CHO 100ms
+KIEM M20=1 Y0=1 Y2=1 Y1=0
+CHO_DEN Y1=1 TOI_DA 2s
+KIEM Y0=0
+CHO_DEN HCD0=1 TOI_DA 2s
+CHO_DEN M20=0 TOI_DA 10s
+KIEM HCD0=3 M40=1 D70=6 Y0=0 Y1=0 Y3=0
+KIEM_SUOT 2s M20=0
+NHAN X0
+CHO 300ms
+KIEM M20=1 HCD0=0 D70=0
+
+KICH_BAN 2. Dừng khẩn lúc đang đẩy, nhả ra máy KHÔNG tự chạy, Reset rồi Start lại được
+NHAN X0
+CHO_DEN Y1=1 TOI_DA 3s
+DAT X2=0
+CHO 30ms
+KIEM Y0=0 Y1=0 M20=0 D70=1 Y3=1
+DAT X2=1
+KIEM_SUOT 2s M20=0 Y0=0 Y1=0
+NHAN X1
+CHO 100ms
+KIEM D70=0 Y3=0
+NHAN X0
+CHO 200ms
+KIEM M20=1
+
+KICH_BAN 3. Kẹt xi lanh khi đẩy: báo lỗi sau 3 s, còi kêu, Reset được khi hết kẹt
+NHAN X0
+CHO_DEN Y1=1 TOI_DA 3s
+TAT_MO_HINH
+KIEM_SUOT 2800ms D70=0
+CHO_DEN D70=2 TOI_DA 500ms
+CHO 30ms
+KIEM M20=0 Y1=0 Y3=1
+CHO_DEN Y4=1 TOI_DA 1500ms
+BAT_MO_HINH
+CHO 600ms
+NHAN X1
+CHO 100ms
+KIEM D70=0 Y3=0
+
+KICH_BAN 4. Mất điện giữa chu trình: thông số và số đếm còn, máy đứng yên
+NHAN X0
+CHO_DEN HCD0=1 TOI_DA 3s
+CHO_DEN Y1=1 TOI_DA 3s
+MAT_DIEN
+KIEM_SUOT 2s M20=0 Y0=0 Y1=0
+KIEM HD0=3 HD1=30 HCD0=1 D300=0
+
+KICH_BAN 5. Chưa cài thông số: không chạy, báo mã 5, nạp mặc định thì chạy được
+DAT HD0=0
+NHAN X0
+CHO 100ms
+KIEM M20=0 D70=5 Y3=1
+NHAN M35
+CHO 50ms
+KIEM HD0=12 HD1=30 D70=0
+NHAN X0
+CHO 100ms
+KIEM M20=1
+
+KICH_BAN 6. Quá tải motor: dừng, báo mã 4
+NHAN X0
+CHO 300ms
+DAT X7=0
+CHO 30ms
+KIEM M20=0 Y0=0 D70=4

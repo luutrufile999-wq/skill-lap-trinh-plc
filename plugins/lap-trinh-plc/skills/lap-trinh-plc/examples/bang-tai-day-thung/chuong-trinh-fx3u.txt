@@ -1,0 +1,122 @@
+; MÁY BĂNG TẢI ĐẨY SẢN PHẨM VÀO THÙNG — Mitsubishi FX3U-32MT/ES (GX Works2)
+; Nhập trong chế độ List của GX Works2. Vùng phân bằng dòng ghi chú.
+; Lỗi dùng M300–M309 (M500 trở lên là vùng GIỮ của FX3U: không dùng cho bit chạy/lỗi).
+; Vùng: 01 an toàn, 02 chạy/dừng, 03 trình tự (D300 = số bước), 04 đếm, 05 báo lỗi, 06 ngõ ra.
+; ===== 01-AN TOAN =====
+LD    X2                ; dừng khẩn NC: bình thường = 1
+AND   X7                ; rơ-le nhiệt NC
+OUT   M10               ; M10 = an toàn, được phép chạy
+LD=   D200 K0            ; chưa cài số sản phẩm/thùng
+OR=   D201 K0            ; hoặc chưa cài thời gian báo kẹt
+OUT   M41               ; M41 = thiếu thông số
+LDP   M35               ; nút NẠP MẶC ĐỊNH (HMI, có xác nhận)
+MOV   K12 D200           ; 12 sản phẩm/thùng
+MOV   K30 D201           ; báo kẹt sau 3,0 s
+; ===== 02-CHAY DUNG =====
+LD    X0                ; Start
+OR    M30               ; Start trên HMI
+OR    M20               ; tự giữ
+ANI   X1                ; Stop
+ANI   M31               ; Stop trên HMI
+AND   M10               ; an toàn
+ANI   M390              ; có lỗi thì nhả
+ANI   M40               ; đủ thùng thì nhả
+ANI   M41               ; thiếu thông số thì không chạy
+OUT   M20               ; M20 = máy đang chạy (vùng không giữ: mất điện là dừng)
+; ===== 03-TRINH TU =====
+LD    M20               ; bước 0: băng chạy, chờ sản phẩm (xi lanh phải ở gốc)
+AND=  D300 K0
+AND   X4
+AND   X5
+MOV   K1 D300
+LD    M20               ; bước 1: đẩy tới cuối
+AND=  D300 K1
+OUT   M101              ; M101 = lệnh đẩy
+LD    M20
+AND=  D300 K1
+AND   X6
+MOV   K2 D300
+LD    M20               ; bước 2: rút về gốc, xong một sản phẩm
+AND=  D300 K2
+AND   X5
+OUT   M105              ; M105 = xong 1 sản phẩm (đúng 1 vòng quét)
+LD    M105
+MOV   K0 D300
+LDI   M20               ; máy dừng: về bước 0
+MOV   K0 D300
+; ===== 04-DEM =====
+LD    M105
+OUT   C100 D200         ; đếm sản phẩm, C100–C199 giữ khi mất điện
+LD    C100
+OUT   M40               ; M40 = đủ thùng
+LDP   X0                ; bấm Start khi đủ thùng = đã thay thùng mới
+ORP   M30
+AND   M40
+ORP   M32               ; nút XÓA ĐẾM trên HMI
+RST   C100
+; ===== 05-BAO LOI =====
+LD    M101              ; đẩy mà chưa tới cuối
+ANI   X6
+OUT   T0 D201          ; T0–T199: đơn vị 100 ms
+LD=   D300 K2           ; rút mà chưa về gốc
+ANI   X5
+OUT   T1 D201
+LDI   X2
+SET   M300              ; lỗi 1: dừng khẩn
+LD    T0
+SET   M301              ; lỗi 2: kẹt xi lanh khi đẩy
+LD    T1
+SET   M302              ; lỗi 3: kẹt xi lanh khi rút
+LDI   X7
+SET   M303              ; lỗi 4: quá tải motor
+LD    X1                ; Reset (nút Stop hoặc HMI), chỉ xóa khi hết nguyên nhân
+OR    M31
+OUT   M309
+LD    M309
+AND   X2
+RST   M300
+LD    M309
+ANI   T0
+RST   M301
+LD    M309
+ANI   T1
+RST   M302
+LD    M309
+AND   X7
+RST   M303
+LD    M300
+OR    M301
+OR    M302
+OR    M303
+OUT   M390              ; M390 = có lỗi
+LD    M8000              ; mã lỗi cho HMI (lỗi quan trọng viết sau)
+MOV   K0 D70
+LD    M40
+MOV   K6 D70            ; 6: đủ thùng, thay thùng rồi bấm Start
+LD    M41
+MOV   K5 D70            ; 5: chưa cài thông số
+LD    M302
+MOV   K3 D70
+LD    M301
+MOV   K2 D70
+LD    M303
+MOV   K4 D70
+LD    M300
+MOV   K1 D70
+; ===== 06-NGO RA =====
+LD    M20
+AND=  D300 K0
+AND   M10
+OUT   Y0                ; băng tải chỉ chạy ở bước 0
+LD    M101
+AND   M10
+OUT   Y1                ; van đẩy
+LD    M20
+OUT   Y2                ; đèn xanh
+LD    M390
+OR    M41
+OUT   Y3                ; đèn đỏ
+LD    M390
+AND   M8013
+OUT   Y4                ; còi ngắt quãng 1 s
+END

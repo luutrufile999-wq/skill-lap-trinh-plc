@@ -1,0 +1,21 @@
+dia_chi,ten,loai,vai_tro,ghi_chu
+X0,Nút Start (cũng là xác nhận đã thay thùng),vao,,NO
+X1,Nút Stop / Reset lỗi,vao,,NO
+X2,Dừng khẩn,vao,dung_khan|nc,nút nấm NC; đi dây cứng cắt nguồn van và contactor motor
+X4,Cảm biến có sản phẩm,vao,,quang NPN
+X5,Xi lanh ở gốc,vao,,từ xi lanh NPN
+X6,Xi lanh tới cuối,vao,,từ xi lanh NPN
+X7,Rơ-le nhiệt motor,vao,an_toan|nc,tiếp điểm NC 95-96
+Y0,Motor băng tải,ra,,contactor K1 (qua rơ-le trung gian)
+Y1,Van xi lanh đẩy,ra,,van 24 VDC có diode
+Y2,Đèn xanh (đang chạy),ra,khong_an_toan,
+Y3,Đèn đỏ (lỗi),ra,khong_an_toan,
+Y4,Còi,ra,khong_an_toan,
+M30,Nút CHẠY trên HMI,hmi,,kiểu nhấn
+M31,Nút DỪNG / RESET trên HMI,hmi,,kiểu nhấn
+M32,Nút XÓA ĐẾM trên HMI,hmi,,có xác nhận
+M35,Nút NẠP MẶC ĐỊNH trên HMI,hmi,,có xác nhận
+D200,Số sản phẩm mỗi thùng,tham_so,,1–999
+D201,Thời gian báo kẹt xi lanh (0.1 s),tham_so,,1–999
+C100,Bộ đếm sản phẩm trong thùng,hmi,,giữ khi mất điện; HMI đọc C100
+D70,Mã lỗi cho HMI,hmi,,0 = không lỗi

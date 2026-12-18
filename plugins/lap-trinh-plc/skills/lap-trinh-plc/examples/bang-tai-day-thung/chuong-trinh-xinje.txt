@@ -1,0 +1,127 @@
+; MÁY BĂNG TẢI ĐẨY SẢN PHẨM VÀO THÙNG — Xinje XD3-16T-E (XDPPro)
+; Dán vào XDPPro: View -> Show Instruction List/Ladder. Tên GROUP (không dấu) gõ vào cột Comment.
+; Vùng: 01 an toàn, 02 chạy/dừng, 03 trình tự (D300 = số bước), 04 đếm, 05 báo lỗi, 06 ngõ ra.
+GROUP                   ; 01-AN_TOAN
+LD    X2                ; dừng khẩn NC: bình thường = 1
+AND   X7                ; rơ-le nhiệt NC
+OUT   M10               ; M10 = an toàn, được phép chạy
+LD=   HD0 K0            ; chưa cài số sản phẩm/thùng
+OR=   HD1 K0            ; hoặc chưa cài thời gian báo kẹt
+OUT   M41               ; M41 = thiếu thông số
+LDP   M35               ; nút NẠP MẶC ĐỊNH (HMI, có xác nhận)
+MOV   K12 HD0           ; 12 sản phẩm/thùng
+MOV   K30 HD1           ; báo kẹt sau 3,0 s
+GROUPE
+GROUP                   ; 02-CHAY_DUNG
+LD    X0                ; Start
+OR    M30               ; Start trên HMI
+OR    M20               ; tự giữ
+ANI   X1                ; Stop
+ANI   M31               ; Stop trên HMI
+AND   M10               ; an toàn
+ANI   M590              ; có lỗi thì nhả
+ANI   M40               ; đủ thùng thì nhả
+ANI   M41               ; thiếu thông số thì không chạy
+OUT   M20               ; M20 = máy đang chạy (vùng không giữ: mất điện là dừng)
+GROUPE
+GROUP                   ; 03-TRINH_TU
+LD    M20               ; bước 0: băng chạy, chờ sản phẩm (xi lanh phải ở gốc)
+AND=  D300 K0
+AND   X4
+AND   X5
+MOV   K1 D300
+LD    M20               ; bước 1: đẩy tới cuối
+AND=  D300 K1
+OUT   M101              ; M101 = lệnh đẩy
+LD    M20
+AND=  D300 K1
+AND   X6
+MOV   K2 D300
+LD    M20               ; bước 2: rút về gốc, xong một sản phẩm
+AND=  D300 K2
+AND   X5
+OUT   M105              ; M105 = xong 1 sản phẩm (đúng 1 vòng quét)
+LD    M105
+MOV   K0 D300
+LDI   M20               ; máy dừng: về bước 0
+MOV   K0 D300
+GROUPE
+GROUP                   ; 04-DEM
+LD    M105
+CNT   HC0 HD0           ; đếm sản phẩm, HC giữ khi mất điện
+LD    HC0
+OUT   M40               ; M40 = đủ thùng
+LDP   X0                ; bấm Start khi đủ thùng = đã thay thùng mới
+ORP   M30
+AND   M40
+ORP   M32               ; nút XÓA ĐẾM trên HMI
+RST   HC0
+GROUPE
+GROUP                   ; 05-BAO_LOI
+LD    M101              ; đẩy mà chưa tới cuối
+ANI   X6
+TMR   T200 HD1 K100
+LD=   D300 K2           ; rút mà chưa về gốc
+ANI   X5
+TMR   T201 HD1 K100
+LDI   X2
+SET   M500              ; lỗi 1: dừng khẩn
+LD    T200
+SET   M501              ; lỗi 2: kẹt xi lanh khi đẩy
+LD    T201
+SET   M502              ; lỗi 3: kẹt xi lanh khi rút
+LDI   X7
+SET   M503              ; lỗi 4: quá tải motor
+LD    X1                ; Reset (nút Stop hoặc HMI), chỉ xóa khi hết nguyên nhân
+OR    M31
+OUT   M509
+LD    M509
+AND   X2
+RST   M500
+LD    M509
+ANI   T200
+RST   M501
+LD    M509
+ANI   T201
+RST   M502
+LD    M509
+AND   X7
+RST   M503
+LD    M500
+OR    M501
+OR    M502
+OR    M503
+OUT   M590              ; M590 = có lỗi
+LD    SM0               ; mã lỗi cho HMI (lỗi quan trọng viết sau)
+MOV   K0 D70
+LD    M40
+MOV   K6 D70            ; 6: đủ thùng, thay thùng rồi bấm Start
+LD    M41
+MOV   K5 D70            ; 5: chưa cài thông số
+LD    M502
+MOV   K3 D70
+LD    M501
+MOV   K2 D70
+LD    M503
+MOV   K4 D70
+LD    M500
+MOV   K1 D70
+GROUPE
+GROUP                   ; 06-NGO_RA
+LD    M20
+AND=  D300 K0
+AND   M10
+OUT   Y0                ; băng tải chỉ chạy ở bước 0
+LD    M101
+AND   M10
+OUT   Y1                ; van đẩy
+LD    M20
+OUT   Y2                ; đèn xanh
+LD    M590
+OR    M41
+OUT   Y3                ; đèn đỏ
+LD    M590
+AND   SM13
+OUT   Y4                ; còi ngắt quãng 1 s
+GROUPE
+END
