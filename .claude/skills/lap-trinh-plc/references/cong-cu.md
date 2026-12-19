@@ -6,6 +6,9 @@
 |---|---|
 | `scripts/kiem_tra.py` | Soát lỗi chương trình: cú pháp, toán hạng, địa chỉ, cấu trúc, cuộn kép, 16/32 bit, sườn, I/O, an toàn |
 | `scripts/mo_phong.py` | PLC ảo chạy theo vòng quét + chạy kịch bản thử |
+| `scripts/bao_cao_html.py` | **Báo cáo trực quan** (.html): kết quả soát lỗi + biểu đồ thời gian từng kịch bản |
+| `scripts/bang_dieu_khien.py` | **Bảng điều khiển ảo** trên trình duyệt: bấm nút, xem đèn, timer, bước máy chạy thật |
+| `scripts/bat_dau.py` | Kiểm máy, tự thử công cụ, liệt kê dự án (màn bắt đầu) |
 | `scripts/tai_lieu.py` | Môi trường, tải/thêm manual, chuyển chữ, tra cứu |
 | `scripts/tao_hmi_touchwin.py` | Tạo màn TouchWin Pro (.xjp) từ mô tả JSON (thử nghiệm) |
 | `scripts/ocr-pdf.ps1`, `scripts/xem-trang.ps1` | (Windows) đọc chữ PDF scan, xuất ảnh trang |
@@ -66,6 +69,28 @@ Cú pháp kịch bản: xem phần đầu `mo_phong.py` và mẫu `templates/ho-
 
 Điều PLC ảo làm giống PLC thật: quét từ trên xuống, ngõ vào đọc đầu vòng quét, cuộn kép thì chỗ sau thắng, sườn nhớ theo từng lệnh, timer theo đơn vị của từng hãng, counter theo sườn, vùng giữ khi `MAT_DIEN`, nhiều END nối tiếp, CJ/CALL/FOR/STL/MC, trục xung (Xinje theo sườn, FX phải giữ điều kiện, cờ bận, vị trí 32 bit).
 Gần đúng / không có: ZRN (coi về gốc sau 0,5 s với Xinje), Modbus (luôn thành công, không có dữ liệu thật), PID, đếm tốc độ cao (đặt HSCD bằng `DAT`), lệnh ghi "KHÔNG hỗ trợ" trong báo cáo. Báo cáo luôn liệt kê các lệnh này: nói lại với khách.
+
+## 4. Báo cáo trực quan (giao cho khách)
+
+```
+python <SKILL>/scripts/bao_cao_html.py chuong-trinh.txt --plc xinje-xd --model XD3-16T-E --io io.csv --kb kich-ban.kb
+```
+- Tạo `chuong-trinh-bao-cao.html` cạnh file chương trình (đổi bằng `--luu`). Một file, mở bằng trình duyệt nào cũng được, **không cần mạng**, gửi qua Zalo/email được, in ra PDF được.
+- Gồm: kết luận ĐẠT / KHÔNG ĐẠT, kết quả soát lỗi, từng kịch bản với các bước và **biểu đồ thời gian** (ngõ vào, ngõ ra, nút HMI, thông số, bước máy, timer, counter, thanh ghi), chỗ không đạt tô đỏ, bảng tín hiệu, chương trình có tô dòng có ý kiến.
+- Chạy cùng soát lỗi + mô phỏng y hệt `kiem_tra.py` và `mo_phong.py`, nên mã thoát giống: 0 = sạch và mọi kịch bản đạt.
+- Tên tín hiệu lấy từ bảng I/O, rồi từ ghi chú trong chương trình (`OUT M20 ; M20 = máy đang chạy`, `TMR T200 …` lấy ghi chú dòng LD đầu mạch). **Ghi chú tốt thì báo cáo dễ đọc.**
+
+## 5. Bảng điều khiển ảo (cho khách tự bấm thử)
+
+```
+python <SKILL>/scripts/bang_dieu_khien.py chuong-trinh.txt --plc xinje-xd --model XD3-16T-E --io io.csv --kb kich-ban.kb
+```
+- Mở `http://127.0.0.1:8686` (bận thì cổng kế tiếp; dòng đầu in ra địa chỉ đúng) và tự mở trình duyệt (`--khong-mo` để không mở). Chỉ máy này vào được.
+- **Chạy nền** (lệnh không tự kết thúc). Tắt: nút "Tắt" trên trang, Ctrl+C, hoặc tự tắt sau 30 phút không ai mở trang. AI mở thì AI nhớ tắt khi khách xem xong.
+- Trên trang: nút nhấn (giữ chuột = nhấn; bấm nhanh vẫn giữ tối thiểu `NHAN_MS`), công tắc / cảm biến, nút dừng khẩn NC, ô nhập thông số, đèn ngõ ra, timer / counter có thanh chạy, bước máy, biểu đồ thời gian chạy theo thời gian thật, nhật ký. Tạm dừng, chạy từng vòng quét, tốc độ ×0,1–×10, **Mất điện**, **Nạp lại**, bật/tắt **mô hình máy**.
+- Có `--kb`: lấy giá trị đặt sẵn và `MO_HINH` của kịch bản (cảm biến tự đổi như máy thật), và **phát lại từng kịch bản** như xem phim.
+- Kiểu nút lấy từ bảng I/O: `vai_tro` có `nc` → tiếp điểm thường đóng (bình thường = 1); thêm `dung_khan` → nút nấm đỏ; tên/ghi chú có "nút", "nhấn", "start", "stop" → nút nhấn; còn lại → công tắc.
+- Không có bảng I/O: bit / thanh ghi chương trình **chỉ đọc, không ghi** được coi là nút HMI / thông số để bấm và nhập được.
 
 Viết kịch bản tốt:
 - Mô hình máy (`MO_HINH`) cho mọi cảm biến phản hồi của cơ cấu (xi lanh ra → cảm biến cuối…), để chu trình chạy tự nhiên.

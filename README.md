@@ -9,12 +9,15 @@
    - **soát lỗi**: cú pháp, toán hạng, địa chỉ ngoài vùng/ngoài model, cuộn dây kép, timer dùng trùng, lẫn 16/32 bit, lệnh thiếu sườn, đối chiếu bảng I/O, dừng khẩn;
    - **mô phỏng**: PLC ảo chạy theo vòng quét và chạy các kịch bản thử (chạy bình thường, dừng khẩn, kẹt cơ cấu, mất điện…);
    - **tự soát** theo checklist an toàn.
-6. **Bàn giao**: file chương trình, cách đưa vào phần mềm, bảng đấu dây, checklist chạy thử.
-7. **Làm màn HMI** Xinje TouchWin (thử nghiệm).
+6. **Cho bạn NHÌN THẤY chương trình chạy**:
+   - **báo cáo trực quan** (một file `.html`, mở bằng trình duyệt, không cần mạng, gửi Zalo/email được): kết luận ĐẠT/KHÔNG ĐẠT, **biểu đồ thời gian** từng kịch bản (ngõ vào, ngõ ra, bước máy, timer, counter…), rê chuột xem giá trị từng lúc, chỗ sai tô đỏ;
+   - **bảng điều khiển ảo** trên trình duyệt: bấm nút Start/Stop, đập dừng khẩn, gạt cảm biến, nhập thông số, xem đèn ngõ ra sáng, timer chạy, bước máy đổi theo thời gian thật; có nút **Mất điện**, chạy chậm / nhanh, chạy từng vòng quét, và **phát lại từng kịch bản thử như xem phim**. Chạy đúng PLC ảo đã dùng để kiểm.
+7. **Bàn giao**: file chương trình, cách đưa vào phần mềm, bảng đấu dây, checklist chạy thử, báo cáo trực quan.
+8. **Làm màn HMI** Xinje TouchWin (thử nghiệm).
 
 Bạn vẫn là người **nạp chương trình và chạy thử trên máy thật**.
 
-## Hỗ trợ ở bản 0.2
+## Hỗ trợ ở bản 0.3
 
 | PLC | Phần mềm | Mức |
 |---|---|---|
@@ -67,7 +70,8 @@ CLAUDE.md                 dặn việc cho AI (Claude tự đọc khi mở thư 
     SKILL.md              quy trình và nguyên tắc của kỹ sư
     references/           kiến thức: quy trình, an toàn, mẫu mạch, từng dòng PLC, chuyển đổi, manual, HMI
     profiles/             hồ sơ PLC (vùng nhớ, model, lệnh, bẫy) cho bộ soát lỗi và mô phỏng
-    scripts/              bat_dau.py, kiem_tra.py, mo_phong.py, tai_lieu.py, tao_hmi_touchwin.py
+    scripts/              bat_dau.py, kiem_tra.py, mo_phong.py, bao_cao_html.py, bang_dieu_khien.py,
+                          tai_lieu.py, tao_hmi_touchwin.py; giao_dien/ (trang báo cáo, bảng điều khiển)
     templates/            phiếu khảo sát, mẫu hồ sơ dự án
     examples/             ví dụ đủ quy trình (Xinje + FX3U)
 du-an/                    hồ sơ các máy của bạn (tự tạo)
@@ -85,6 +89,13 @@ Tải bản mới, giải nén, rồi chép **đè** `CLAUDE.md` và thư mục 
 ```
 python .claude/skills/lap-trinh-plc/scripts/bat_dau.py
 ```
+
+Xem thử báo cáo và bảng điều khiển ảo của ví dụ máy băng tải (chạy ở thư mục bộ):
+```
+python .claude/skills/lap-trinh-plc/scripts/bao_cao_html.py .claude/skills/lap-trinh-plc/examples/bang-tai-day-thung/chuong-trinh-xinje.txt --plc xinje-xd --model XD3-16T-E --io .claude/skills/lap-trinh-plc/examples/bang-tai-day-thung/io-xinje.csv --kb .claude/skills/lap-trinh-plc/examples/bang-tai-day-thung/kich-ban-xinje.kb --luu du-an/_vi-du/bang-tai-bao-cao.html
+python .claude/skills/lap-trinh-plc/scripts/bang_dieu_khien.py .claude/skills/lap-trinh-plc/examples/bang-tai-day-thung/chuong-trinh-xinje.txt --plc xinje-xd --model XD3-16T-E --io .claude/skills/lap-trinh-plc/examples/bang-tai-day-thung/io-xinje.csv --kb .claude/skills/lap-trinh-plc/examples/bang-tai-day-thung/kich-ban-xinje.kb
+```
+Hoặc gõ `bắt đầu` rồi chọn **6. Xem ví dụ mẫu**.
 
 ## Lưu ý trách nhiệm
 

@@ -13,3 +13,5 @@ __pycache__/
 # Dữ liệu của người dùng
 du-an/*
 !du-an/.gitkeep
+# Báo cáo tạo ra (tạo lại được bất cứ lúc nào)
+*-bao-cao.html

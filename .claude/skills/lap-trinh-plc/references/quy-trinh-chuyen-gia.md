@@ -119,7 +119,12 @@ Trình bày cho khách dạng tóm tắt (bảng I/O + các bước) và hỏi: 
 
 Ghi vào `NHAT-KY.md`: lần kiểm, lỗi tìm thấy, đã sửa gì.
 
-**Cổng:** 0 LỖI, cảnh báo đã xử lý, mọi kịch bản ĐẠT.
+4. **Cho khách NHÌN THẤY** (sau khi 3 lớp đã sạch):
+   - Tạo báo cáo: `bao_cao_html.py chuong-trinh.txt --plc <id> --model <model> --io io.csv --kb kich-ban.kb` → `chuong-trinh-bao-cao.html`. Gửi đường dẫn cho khách, giải thích ngắn cách đọc biểu đồ (vạch đứt là từng bước kịch bản, rê chuột xem giá trị).
+   - Hỏi khách có muốn **tự bấm thử** không. Có thì chạy NỀN `bang_dieu_khien.py … --kb kich-ban.kb`, đưa địa chỉ in ra, gợi ý vài thao tác nên thử (Start, dừng khẩn giữa chừng, mất điện, che cảm biến). Khách xem xong thì tắt.
+   - Khách bấm thử thấy chỗ chưa đúng ý: đó là **yêu cầu sửa**, ghi vào `YEU-CAU.md`, thêm kịch bản tái hiện, sửa, kiểm lại cả 3 lớp.
+
+**Cổng:** 0 LỖI, cảnh báo đã xử lý, mọi kịch bản ĐẠT, đã có báo cáo trực quan.
 
 ---
 
@@ -137,6 +142,7 @@ Dùng `templates/ho-so-du-an/BAN-GIAO.md`. Giao:
 - Bảng đấu dây vào/ra (từ `io.csv`), lưu ý đấu dây (NPN/PNP, COM, diode tải cảm).
 - **Checklist chạy thử từng bước**: kiểm dây khi chưa cấp nguồn → cấp nguồn PLC, chưa cấp nguồn động lực → thử từng ngõ vào (nhìn đèn LED) → thử từng ngõ ra ở chế độ tay → chạy không tải → chạy có tải.
 - Kết quả tự kiểm (số kịch bản đạt) và **giới hạn**: "đã kiểm bằng mô phỏng, chưa chạy trên máy thật; lệnh X mô phỏng gần đúng".
+- **Báo cáo trực quan** `chuong-trinh-bao-cao.html` (tạo lại bằng bản chương trình cuối cùng) và lệnh mở bảng điều khiển ảo để khách xem lại khi cần.
 
 Nhắc khách: **khách tự nạp chương trình và chạy thử**, có người đứng cạnh nút dừng khẩn.
 

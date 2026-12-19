@@ -20,7 +20,7 @@ import sys
 THU_MUC = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(THU_MUC)
 VI_DU = os.path.join(SKILL, 'examples', 'bang-tai-day-thung')
-PHIEN_BAN = '0.2.0'
+PHIEN_BAN = '0.3.0'
 
 THU = [
     ('Xinje XD3-16T-E',
@@ -115,10 +115,29 @@ def main():
             print('    ' + (r1 + r2)[-1500:].replace('\n', '\n    '))
             viec.append('công cụ chạy sai trên %s: tải lại bộ công cụ, hoặc báo lỗi ở trang GitHub' % ten)
 
+    # 3b. giao diện trực quan: tạo thử báo cáo HTML vào thư mục tạm, kiểm đủ file giao diện
+    import tempfile
+    thieu = [f for f in ('bao-cao.html', 'bang-dieu-khien.html', 'bieu-do.js', 'chung.css')
+             if not os.path.isfile(os.path.join(THU_MUC, 'giao_dien', f))]
+    if thieu:
+        print('  Giao diện trực quan: THIẾU FILE %s' % ', '.join(thieu))
+        viec.append('bộ công cụ thiếu file giao diện: tải lại bộ')
+    else:
+        with tempfile.TemporaryDirectory() as tam:
+            ra = os.path.join(tam, 'thu.html')
+            ten, kt, mp = THU[0]
+            m3, r3 = chay(['bao_cao_html.py'] + kt[1:] + ['--kb', mp[-1], '--luu', ra])
+            ok = m3 == 0 and os.path.isfile(ra) and os.path.getsize(ra) > 20000
+            print('  %-22s báo cáo trực quan + bảng điều khiển ảo → %s' % ('Giao diện', 'OK' if ok else 'HỎNG'))
+            if not ok:
+                print('    ' + r3[-800:].replace('\n', '\n    '))
+                viec.append('không tạo được báo cáo trực quan: tải lại bộ, hoặc báo lỗi ở trang GitHub')
+
     # 4. dự án
     print('\n[4] Dự án trong du-an/')
     da = os.path.join(goc, 'du-an')
-    ds = sorted(x for x in os.listdir(da) if os.path.isdir(os.path.join(da, x))) if os.path.isdir(da) else []
+    ds = sorted(x for x in os.listdir(da) if os.path.isdir(os.path.join(da, x)) and not x.startswith(('_', '.'))) \
+        if os.path.isdir(da) else []
     if not ds:
         print('  (chưa có dự án nào)')
     for x in ds:

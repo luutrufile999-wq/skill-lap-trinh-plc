@@ -969,6 +969,8 @@ class ChayKichBan:
         self.cai, self.chung, self.mo_hinh = cai, chung, mo_hinh
         self.vet = vet or []
         self.bang_vet = []
+        self.nghe = None      # hàm gọi sau mỗi vòng quét: nghe(may) (dùng cho báo cáo trực quan)
+        self.moc = None       # danh sách (t, dòng kịch bản, lệnh) khi bắt đầu mỗi bước kịch bản
 
     def _quet(self, may):
         if self.mh_bat:
@@ -983,6 +985,8 @@ class ChayKichBan:
                 else:
                     r['tu'], r['da'] = None, False
         may.quet()
+        if self.nghe:
+            self.nghe(may)
         if self.vet:
             dong = tuple(self._gt(may, v) for v in self.vet)
             if not self.bang_vet or self.bang_vet[-1][1] != dong:
@@ -1004,7 +1008,11 @@ class ChayKichBan:
         for g in self.chung:
             g.lam(may)
         loi = None
+        if self.nghe:
+            self.nghe(may)
         for dong, lenh, ts in kb.buoc:
+            if self.moc is not None:
+                self.moc.append((may.t, dong, lenh))
             if lenh == 'DAT':
                 for g in ts:
                     g.lam(may)
