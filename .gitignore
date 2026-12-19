@@ -9,3 +9,7 @@ __pycache__/
 *.lock
 # Project HMI của người dùng (chứa tài nguyên của TouchWin)
 *.xjp
+
+# Dữ liệu của người dùng
+du-an/*
+!du-an/.gitkeep

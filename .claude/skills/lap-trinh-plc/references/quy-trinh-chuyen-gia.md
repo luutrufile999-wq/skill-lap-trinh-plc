@@ -6,13 +6,14 @@
 
 ## Bước 0 — Chuẩn bị (làm một lần cho mỗi máy tính / mỗi dự án)
 
-1. Chạy `python <SKILL>/scripts/tai_lieu.py moi-truong`. Thiếu gì thì hướng dẫn khách cài (pypdf hoặc Poppler). Không tự cài khi chưa hỏi.
-2. Hỏi khách **thư mục làm việc** (ví dụ `D:\PLC\may-dong-goi`). Trong đó tạo:
+1. Chạy `python <SKILL>/scripts/bat_dau.py` từ thư mục làm việc (thư mục của Bộ, đang mở). Lệnh này kiểm Python, công cụ đọc PDF, tạo `du-an/` và `tai-lieu-plc/`, tự thử soát lỗi + mô phỏng trên 2 chương trình mẫu, liệt kê dự án đang có. Thiếu gì thì hướng dẫn khách cài. Không tự cài khi chưa hỏi.
+2. Cấu trúc thư mục làm việc:
    ```
    tai-lieu-plc/                manual của khách (không bao giờ đưa lên mạng)
    du-an/<ten-may>/             hồ sơ dự án: chép từ <SKILL>/templates/ho-so-du-an/
    ```
-   Chạy `python <SKILL>/scripts/tai_lieu.py khoi-tao` trong thư mục làm việc.
+   Lần đầu dùng manual thì chạy `python <SKILL>/scripts/tai_lieu.py khoi-tao`.
+   Skill được dùng ngoài Bộ (không có `CLAUDE.md` của Bộ): hỏi khách thư mục làm việc, ví dụ `D:\PLC\may-dong-goi`.
 3. **Đã có hồ sơ dự án?** Đọc `YEU-CAU.md`, `NHAT-KY.md` trước, tóm tắt cho khách đang ở bước nào, rồi làm tiếp. Không hỏi lại những gì đã chốt.
 
 **Cổng:** công cụ chạy được, có thư mục dự án.

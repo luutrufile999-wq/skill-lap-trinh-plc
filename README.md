@@ -1,7 +1,6 @@
-# Skill lập trình PLC cho Claude Code (tiếng Việt)
+# Bộ lập trình PLC cho Claude Code (tiếng Việt)
 
-Biến Claude thành một **kỹ sư nhận viết chương trình PLC theo yêu cầu**. Bạn chỉ việc mô tả máy. AI sẽ:
-
+**Tải về → giải nén → mở thư mục bằng Claude Code → gõ `bắt đầu`.** Bộ tự kiểm tra máy, tự chạy thử công cụ, rồi dẫn bạn từng bước như làm việc với một **kỹ sư nhận viết chương trình PLC theo yêu cầu**. Bạn chỉ việc mô tả máy. AI sẽ:
 1. **Hỏi khảo sát** từng nhóm câu như người đi xem máy, kèm gợi ý sẵn để bạn chỉ cần đồng ý.
 2. **Cảnh báo an toàn** như người làm nghề: dừng khẩn đi dây cứng, không tự chạy lại sau mất điện, báo lỗi kẹt, khóa chéo, NPN/PNP, ngõ ra rơ-le hay transistor…
 3. **Lập bảng I/O và trình tự** để bạn duyệt **trước khi** viết code.
@@ -15,7 +14,7 @@ Biến Claude thành một **kỹ sư nhận viết chương trình PLC theo yê
 
 Bạn vẫn là người **nạp chương trình và chạy thử trên máy thật**.
 
-## Hỗ trợ ở bản 0.1
+## Hỗ trợ ở bản 0.2
 
 | PLC | Phần mềm | Mức |
 |---|---|---|
@@ -34,52 +33,57 @@ Repo **không chứa** manual nào của Xinje, Mitsubishi hay hãng khác. Khi 
 
 Manual được chuyển sang chữ có đánh số trang, để AI tra đúng trang khi cần một con số.
 
-## Cài đặt
+## Cách dùng
 
-Cần có **Claude Code** (bản CLI hoặc tab Code trong ứng dụng Claude trên máy tính) và **Python 3.8+**. Để đọc PDF cần thêm `pdftotext` (Poppler) hoặc `pypdf`: `python -m pip install pypdf`.
+**Cần có:**
+- **Claude Code**: tab **Code** trong ứng dụng Claude trên máy tính, hoặc bản dòng lệnh `claude`.
+- **Python 3.8 trở lên** (cài một lần). Windows: mở PowerShell gõ `winget install Python.Python.3.12`, hoặc tải ở python.org và nhớ tick **"Add python.exe to PATH"**. Chưa có Python thì lúc bắt đầu bộ sẽ nhắc.
 
-**Cách 1 — cài như plugin** (trong Claude Code, gõ lần lượt):
+**Các bước:**
+1. Trên trang GitHub này bấm **Code → Download ZIP**.
+2. Giải nén vào chỗ bạn muốn lưu dự án, ví dụ `D:\PLC\bo-lap-trinh-plc`. Có thể đổi tên thư mục tùy ý.
+3. Mở thư mục đó bằng Claude Code:
+   - Ứng dụng Claude: tab **Code** → chọn thư mục vừa giải nén → phiên mới.
+   - Dòng lệnh: `cd D:\PLC\bo-lap-trinh-plc` rồi gõ `claude`.
+   - Lần đầu Claude hỏi có tin thư mục này không: chọn **tin** (Trust), để bộ chạy được.
+4. Gõ **`bắt đầu`** (hoặc `/bat-dau`).
+
+Bộ sẽ tự:
+- kiểm Python và công cụ đọc PDF;
+- tạo thư mục `du-an/` và `tai-lieu-plc/`;
+- **chạy thử bộ soát lỗi và PLC ảo** trên 2 chương trình mẫu, để chắc công cụ chạy đúng trên máy bạn;
+- liệt kê các dự án đang làm dở và đang ở bước nào;
+- đưa danh sách việc để bạn chọn: viết chương trình máy mới, chuyển FX3U ↔ Xinje, kiểm tra / sửa chương trình có sẵn, làm màn HMI, làm tiếp dự án, xem ví dụ mẫu, quản lý manual.
+
+Mỗi máy có một thư mục hồ sơ `du-an/<ten-may>/`: yêu cầu, bảng I/O, trình tự, chương trình, kịch bản thử, nhật ký, biên bản bàn giao. Hôm sau mở lại và gõ `bắt đầu`, chọn "làm tiếp" là AI làm tiếp từ chỗ dừng.
+
+## Cấu trúc thư mục
+
 ```
-/plugin marketplace add luutrufile999-wq/skill-lap-trinh-plc
-/plugin install lap-trinh-plc@skill-lap-trinh-plc
+CLAUDE.md                 dặn việc cho AI (Claude tự đọc khi mở thư mục)
+.claude/skills/
+  bat-dau/                màn hình bắt đầu: tự kiểm + danh sách việc
+  lap-trinh-plc/
+    SKILL.md              quy trình và nguyên tắc của kỹ sư
+    references/           kiến thức: quy trình, an toàn, mẫu mạch, từng dòng PLC, chuyển đổi, manual, HMI
+    profiles/             hồ sơ PLC (vùng nhớ, model, lệnh, bẫy) cho bộ soát lỗi và mô phỏng
+    scripts/              bat_dau.py, kiem_tra.py, mo_phong.py, tai_lieu.py, tao_hmi_touchwin.py
+    templates/            phiếu khảo sát, mẫu hồ sơ dự án
+    examples/             ví dụ đủ quy trình (Xinje + FX3U)
+du-an/                    hồ sơ các máy của bạn (tự tạo)
+tai-lieu-plc/             manual của bạn (tự tạo, không bao giờ đưa lên mạng)
 ```
 
-**Cách 2 — chép thư mục skill** (không cần lệnh plugin):
-1. Tải repo về (nút **Code → Download ZIP** trên GitHub), giải nén.
-2. Chép thư mục `plugins/lap-trinh-plc/skills/lap-trinh-plc` vào:
-   - Windows: `C:\Users\<tên bạn>\.claude\skills\lap-trinh-plc`
-   - macOS / Linux: `~/.claude/skills/lap-trinh-plc`
-3. Mở lại Claude Code.
+Thư mục `.claude` có thể bị ẩn trên một số máy, đó là bình thường. **Đừng xóa** nó: toàn bộ kiến thức và công cụ nằm trong đó.
 
-## Bắt đầu
+## Cập nhật lên bản mới
 
-Mở Claude Code trong một thư mục làm việc (ví dụ `D:\PLC\may-dong-goi`) và nói:
-
-> Viết chương trình PLC cho máy dán nhãn, dùng Xinje XD3-24T-E, có màn TS2-700.
-
-AI sẽ bắt đầu từ bước tiếp nhận. Mỗi máy có một thư mục hồ sơ (`du-an/<ten-may>/`) gồm yêu cầu, bảng I/O, trình tự, chương trình, kịch bản thử và nhật ký. Hôm sau mở lại, AI làm tiếp từ chỗ dừng.
+Tải bản mới, giải nén, rồi chép **đè** `CLAUDE.md` và thư mục `.claude` sang thư mục cũ. `du-an/` và `tai-lieu-plc/` của bạn giữ nguyên.
 
 ## Thử công cụ không cần AI
 
 ```
-cd plugins/lap-trinh-plc/skills/lap-trinh-plc/examples/bang-tai-day-thung
-python ../../scripts/kiem_tra.py chuong-trinh-xinje.txt --plc xinje-xd --model XD3-16T-E --io io-xinje.csv
-python ../../scripts/mo_phong.py chuong-trinh-xinje.txt --plc xinje-xd --kb kich-ban-xinje.kb
-```
-
-## Cấu trúc repo
-
-```
-.claude-plugin/marketplace.json
-plugins/lap-trinh-plc/
-  .claude-plugin/plugin.json
-  skills/lap-trinh-plc/
-    SKILL.md            quy trình và nguyên tắc (AI đọc đầu tiên)
-    references/         kiến thức: quy trình, an toàn, mẫu mạch, từng dòng PLC, chuyển đổi, manual, HMI
-    profiles/           hồ sơ PLC (vùng nhớ, model, lệnh, bẫy) cho bộ soát lỗi và mô phỏng
-    scripts/            kiem_tra.py, mo_phong.py, tai_lieu.py, tao_hmi_touchwin.py
-    templates/          phiếu khảo sát, mẫu hồ sơ dự án
-    examples/           ví dụ đủ quy trình (Xinje + FX3U)
+python .claude/skills/lap-trinh-plc/scripts/bat_dau.py
 ```
 
 ## Lưu ý trách nhiệm

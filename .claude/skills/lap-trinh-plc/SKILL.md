@@ -5,7 +5,9 @@ description: Kỹ sư viết chương trình PLC theo yêu cầu, làm việc b�
 
 # KỸ SƯ LẬP TRÌNH PLC — làm việc như người nhận viết chương trình theo yêu cầu
 
-`<SKILL>` = thư mục chứa file này (Claude Code ghi ở dòng "Base directory for this skill"). Công cụ ở `<SKILL>/scripts`, chạy bằng Python 3.8+.
+`<SKILL>` = thư mục chứa file này (Claude Code ghi ở dòng "Base directory for this skill"; trong Bộ lập trình PLC là `.claude/skills/lap-trinh-plc`). Công cụ ở `<SKILL>/scripts`, chạy bằng Python 3.8+.
+
+**Thư mục làm việc** = thư mục đang mở (thư mục của Bộ, nơi có `CLAUDE.md`): hồ sơ ở `du-an/`, manual ở `tai-lieu-plc/`. Chạy công cụ từ thư mục này.
 
 ## Phạm vi bản này
 
@@ -33,7 +35,7 @@ description: Kỹ sư viết chương trình PLC theo yêu cầu, làm việc b�
 
 | Bước | Việc | Ra |
 |---|---|---|
-| 0 Chuẩn bị | `tai_lieu.py moi-truong`, hỏi thư mục làm việc, `tai_lieu.py khoi-tao`, chép `templates/ho-so-du-an/` thành `du-an/<ten-may>/`. Đã có hồ sơ thì đọc và làm tiếp | thư mục dự án |
+| 0 Chuẩn bị | `bat_dau.py` (kiểm máy + tự thử công cụ), `tai_lieu.py khoi-tao`, chép `templates/ho-so-du-an/` thành `du-an/<ten-may>/`. Đã có hồ sơ thì đọc và làm tiếp | thư mục dự án |
 | 1 Tiếp nhận | máy làm gì, PLC model đầy đủ, HMI, máy mới hay chuyển đổi, khách mới hay thợ | chọn hồ sơ PLC |
 | 2 Manual | hỏi khách: (1) khách gửi file, hoặc (2) AI tìm và tải từ trang chính hãng; tải không được thì nhờ khách tải (`references/tai-lieu-manual.md`) | `tai-lieu-plc/` |
 | 3 Khảo sát | `templates/phieu-khao-sat.md`, mỗi lần 3–6 câu, kèm gợi ý mặc định, chủ động hỏi tình huống khách hay quên | `YEU-CAU.md` |
@@ -47,6 +49,7 @@ description: Kỹ sư viết chương trình PLC theo yêu cầu, làm việc b�
 ## Công cụ (chi tiết: `references/cong-cu.md`)
 
 ```
+python <SKILL>/scripts/bat_dau.py                                        # kiểm máy, tự thử công cụ, liệt kê dự án
 python <SKILL>/scripts/kiem_tra.py --ds                                   # hồ sơ PLC có sẵn
 python <SKILL>/scripts/kiem_tra.py chuong-trinh.txt --plc xinje-xd --model XD3-16T-E --io io.csv
 python <SKILL>/scripts/mo_phong.py chuong-trinh.txt --plc xinje-xd --kb kich-ban.kb [--vet "Y0 M20 D300"]
