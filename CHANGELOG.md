@@ -1,5 +1,11 @@
 # Nhật ký thay đổi
 
+## 0.3.1 — 19/12/2026
+
+- Mô phỏng trực quan **chỉ làm khi khách đồng ý**: chương trình của khách kiểm đạt xong, AI báo kết quả rồi hỏi khách muốn xem báo cáo, bảng điều khiển ảo, cả hai, hay không cần. Không chọn thì không tạo gì (nguyên tắc bắt buộc số 7 trong `SKILL.md`, bước 6.4 của quy trình).
+- Mục 6 "Xem ví dụ mẫu" ở màn bắt đầu chỉ tóm tắt ví dụ, không tự tạo giao diện.
+- Bàn giao: báo cáo trực quan chỉ kèm theo khi khách đã chọn xem.
+
 ## 0.3.0 — 19/12/2026 (giao diện mô phỏng trực quan)
 
 - **Báo cáo trực quan** `bao_cao_html.py`: một file `.html` tự chứa (không cần mạng): kết luận, soát lỗi, từng kịch bản với các bước và thời điểm, **biểu đồ thời gian** (ngõ vào/ra, HMI, thông số, bước máy, timer có đường chạy so với giá trị đặt, counter, thanh ghi), rê chuột xem giá trị, kéo để phóng to, vạch đỏ chỗ không đạt, dải vàng mất điện, bảng tín hiệu, chương trình tô dòng có lỗi/cảnh báo, in ra PDF. Xem được trên điện thoại.

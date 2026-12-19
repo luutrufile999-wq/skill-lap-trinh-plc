@@ -4,8 +4,8 @@
 - `chuong-trinh.txt` — chương trình dạng danh sách lệnh (<cách đưa vào phần mềm, theo hồ sơ PLC>)
 - `ghi-chu-dia-chi.csv` — ghi chú địa chỉ để nhập vào phần mềm (Export một lần để khớp cột)
 - `io.csv` — bảng đấu dây vào/ra
-- `chuong-trinh-bao-cao.html` — báo cáo trực quan: kết quả soát lỗi, biểu đồ thời gian từng kịch bản (mở bằng trình duyệt, không cần mạng)
-- Bảng điều khiển ảo để tự bấm thử: mở bộ bằng Claude Code, gõ "mở bảng điều khiển <tên máy>" (hoặc `python .claude/skills/lap-trinh-plc/scripts/bang_dieu_khien.py du-an/<tên máy>/chuong-trinh.txt --plc <hồ sơ> --io du-an/<tên máy>/io.csv --kb du-an/<tên máy>/kich-ban.kb`)
+- (nếu khách chọn xem mô phỏng trực quan) `chuong-trinh-bao-cao.html` — báo cáo trực quan: kết quả soát lỗi, biểu đồ thời gian từng kịch bản (mở bằng trình duyệt, không cần mạng)
+- (nếu khách chọn) Bảng điều khiển ảo để tự bấm thử: mở bộ bằng Claude Code, gõ "mở bảng điều khiển <tên máy>" (hoặc `python .claude/skills/lap-trinh-plc/scripts/bang_dieu_khien.py du-an/<tên máy>/chuong-trinh.txt --plc <hồ sơ> --io du-an/<tên máy>/io.csv --kb du-an/<tên máy>/kich-ban.kb`)
 - <HMI: file .xjp — mở bản sao, Compile, Simulation trước khi nạp>
 
 ## 2. Kết quả tự kiểm

@@ -33,7 +33,7 @@ Không dán nguyên kết quả lệnh. Viết kiểu:
 3. **Kiểm tra / sửa chương trình có sẵn** — gửi file hoặc dán code, hoặc kể máy đang bị gì
 4. **Làm màn HMI** Xinje TouchWin cho chương trình đã có
 5. **Làm tiếp dự án đang dở** — chỉ hiện khi `du-an/` có dự án; liệt kê tên + đang ở bước nào
-6. **Xem ví dụ mẫu** — máy băng tải đẩy thùng: đủ hồ sơ từ khảo sát tới bàn giao, có báo cáo trực quan và bảng điều khiển ảo để bấm thử
+6. **Xem ví dụ mẫu** — máy băng tải đẩy thùng: đủ hồ sơ từ khảo sát tới bàn giao, để biết bộ làm việc thế nào
 7. **Quản lý manual** — thêm file manual có sẵn, tải từ trang hãng, tra cứu
 
 Kết thúc bằng: "Anh/chị chọn số, hoặc cứ kể luôn máy cần làm."
@@ -49,5 +49,5 @@ Dùng skill `lap-trinh-plc` và làm theo `references/quy-trinh-chuyen-gia.md` c
 | 3 | Chạy `kiem_tra.py` (và `mo_phong.py` nếu đủ thông tin) trên code khách gửi, báo lỗi dễ hiểu trước, rồi mới hỏi thêm |
 | 4 | Bước 7 HMI; cần chương trình PLC + file `.xjp` mẫu của khách |
 | 5 | Đọc `YEU-CAU.md`, `NHAT-KY.md` của dự án, tóm tắt đang ở đâu, làm tiếp — không hỏi lại điều đã chốt |
-| 6 | Tóm tắt `examples/bang-tai-day-thung/`: yêu cầu → bảng I/O → code → 6 kịch bản. Tạo báo cáo `bao_cao_html.py … --luu du-an/_vi-du/bang-tai-bao-cao.html` (bản Xinje hoặc FX3U theo PLC khách quan tâm; KHÔNG ghi vào `.claude/`), đưa đường dẫn. Hỏi khách có muốn bấm thử không → chạy NỀN `bang_dieu_khien.py` với chương trình, io, kịch bản của ví dụ; gợi ý: bấm Start, đập dừng khẩn giữa chừng, bấm Mất điện, chọn "Phát lại kịch bản". Xem xong thì tắt |
+| 6 | Tóm tắt ngắn `examples/bang-tai-day-thung/`: yêu cầu → bảng I/O → code → 6 kịch bản thử. Không tự tạo giao diện. Chỉ khi khách hỏi muốn xem mô phỏng trực quan của ví dụ thì mới làm như bước 6.4 của quy trình (báo cáo lưu ở `du-an/_vi-du/`, KHÔNG ghi vào `.claude/`). Sau đó mời khách quay lại làm máy của mình (mục 1–3) |
 | 7 | `references/tai-lieu-manual.md` |

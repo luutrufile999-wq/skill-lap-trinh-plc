@@ -119,12 +119,17 @@ Trình bày cho khách dạng tóm tắt (bảng I/O + các bước) và hỏi: 
 
 Ghi vào `NHAT-KY.md`: lần kiểm, lỗi tìm thấy, đã sửa gì.
 
-4. **Cho khách NHÌN THẤY** (sau khi 3 lớp đã sạch):
-   - Tạo báo cáo: `bao_cao_html.py chuong-trinh.txt --plc <id> --model <model> --io io.csv --kb kich-ban.kb` → `chuong-trinh-bao-cao.html`. Gửi đường dẫn cho khách, giải thích ngắn cách đọc biểu đồ (vạch đứt là từng bước kịch bản, rê chuột xem giá trị).
-   - Hỏi khách có muốn **tự bấm thử** không. Có thì chạy NỀN `bang_dieu_khien.py … --kb kich-ban.kb`, đưa địa chỉ in ra, gợi ý vài thao tác nên thử (Start, dừng khẩn giữa chừng, mất điện, che cảm biến). Khách xem xong thì tắt.
-   - Khách bấm thử thấy chỗ chưa đúng ý: đó là **yêu cầu sửa**, ghi vào `YEU-CAU.md`, thêm kịch bản tái hiện, sửa, kiểm lại cả 3 lớp.
+4. **Hỏi khách về mô phỏng trực quan** (chỉ sau khi 3 lớp đã sạch, chỉ cho chương trình của khách). Báo kết quả kiểm ngắn gọn bằng chữ trước, rồi hỏi trong MỘT tin nhắn:
+   > "Chương trình đã kiểm đạt (0 lỗi, n/n kịch bản). Anh/chị có muốn xem mô phỏng trực quan không?
+   > (1) **Báo cáo** — một file mở bằng trình duyệt, có biểu đồ thời gian máy chạy từng tình huống, gửi Zalo/in được.
+   > (2) **Bảng điều khiển ảo** — tự bấm Start, dừng khẩn, gạt cảm biến… xem đèn, timer, bước máy chạy như máy thật.
+   > (3) Cả hai. (4) Không cần, làm tiếp."
+   - **Chưa trả lời / chọn không: KHÔNG tạo gì**, sang bước tiếp. Khách đòi xem sau này lúc nào cũng làm được.
+   - Chọn (1): `bao_cao_html.py chuong-trinh.txt --plc <id> --model <model> --io io.csv --kb kich-ban.kb` → `chuong-trinh-bao-cao.html` trong thư mục dự án. Đưa đường dẫn, giải thích cách đọc (vạch đứt là từng bước kịch bản, rê chuột xem giá trị, vạch đỏ là chỗ sai).
+   - Chọn (2): chạy NỀN `bang_dieu_khien.py … --io io.csv --kb kich-ban.kb`, đưa địa chỉ in ra, gợi ý vài thao tác nên thử theo đúng máy của khách (Start, dừng khẩn giữa chừng, mất điện, giả kẹt cảm biến). Khách xem xong thì tắt.
+   - Khách xem thấy chỗ chưa đúng ý: đó là **yêu cầu sửa**, ghi vào `YEU-CAU.md`, thêm kịch bản tái hiện, sửa, kiểm lại cả 3 lớp, rồi hỏi lại có muốn xem bản mới không.
 
-**Cổng:** 0 LỖI, cảnh báo đã xử lý, mọi kịch bản ĐẠT, đã có báo cáo trực quan.
+**Cổng:** 0 LỖI, cảnh báo đã xử lý, mọi kịch bản ĐẠT, đã hỏi khách về mô phỏng trực quan.
 
 ---
 
@@ -142,7 +147,7 @@ Dùng `templates/ho-so-du-an/BAN-GIAO.md`. Giao:
 - Bảng đấu dây vào/ra (từ `io.csv`), lưu ý đấu dây (NPN/PNP, COM, diode tải cảm).
 - **Checklist chạy thử từng bước**: kiểm dây khi chưa cấp nguồn → cấp nguồn PLC, chưa cấp nguồn động lực → thử từng ngõ vào (nhìn đèn LED) → thử từng ngõ ra ở chế độ tay → chạy không tải → chạy có tải.
 - Kết quả tự kiểm (số kịch bản đạt) và **giới hạn**: "đã kiểm bằng mô phỏng, chưa chạy trên máy thật; lệnh X mô phỏng gần đúng".
-- **Báo cáo trực quan** `chuong-trinh-bao-cao.html` (tạo lại bằng bản chương trình cuối cùng) và lệnh mở bảng điều khiển ảo để khách xem lại khi cần.
+- Nếu khách đã chọn xem mô phỏng trực quan: tạo lại báo cáo bằng bản chương trình cuối cùng và ghi lệnh mở bảng điều khiển ảo. Khách không chọn thì chỉ nhắc một câu là có thể xem lúc nào cũng được.
 
 Nhắc khách: **khách tự nạp chương trình và chạy thử**, có người đứng cạnh nút dừng khẩn.
 

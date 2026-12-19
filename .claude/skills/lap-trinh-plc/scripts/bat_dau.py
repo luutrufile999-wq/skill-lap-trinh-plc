@@ -20,7 +20,7 @@ import sys
 THU_MUC = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(THU_MUC)
 VI_DU = os.path.join(SKILL, 'examples', 'bang-tai-day-thung')
-PHIEN_BAN = '0.3.0'
+PHIEN_BAN = '0.3.1'
 
 THU = [
     ('Xinje XD3-16T-E',
