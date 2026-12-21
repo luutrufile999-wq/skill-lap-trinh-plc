@@ -11,7 +11,7 @@ MO_HINH Y1=1 -> 400ms -> X6=1 X5=0     # van đẩy ON 0,4 s: xi lanh tới cu�
 MO_HINH Y1=0 -> 400ms -> X6=0 X5=1     # van tắt 0,4 s: xi lanh về gốc
 MO_HINH X6=1 -> X4=0                   # đẩy tới cuối thì sản phẩm rời cảm biến
 
-KICH_BAN 1. Chạy bình thường, đủ 3 sản phẩm thì dừng, bấm Start là thùng mới
+KICH_BAN NT1. Chạy bình thường, đủ 3 sản phẩm thì dừng, bấm Start là thùng mới
 NHAN X0
 CHO 100ms
 KIEM M20=1 Y0=1 Y2=1 Y1=0
@@ -25,7 +25,7 @@ NHAN X0
 CHO 300ms
 KIEM M20=1 HCD0=0 D70=0
 
-KICH_BAN 2. Dừng khẩn lúc đang đẩy, nhả ra máy KHÔNG tự chạy, Reset rồi Start lại được
+KICH_BAN NT2. Dừng khẩn lúc đang đẩy, nhả ra máy KHÔNG tự chạy, Reset rồi Start lại được
 NHAN X0
 CHO_DEN Y1=1 TOI_DA 3s
 DAT X2=0
@@ -40,7 +40,7 @@ NHAN X0
 CHO 200ms
 KIEM M20=1
 
-KICH_BAN 3. Kẹt xi lanh khi đẩy: báo lỗi sau 3 s, còi kêu, Reset được khi hết kẹt
+KICH_BAN NT3. Kẹt xi lanh khi đẩy: báo lỗi sau 3 s, còi kêu, Reset được khi hết kẹt
 NHAN X0
 CHO_DEN Y1=1 TOI_DA 3s
 TAT_MO_HINH
@@ -55,7 +55,7 @@ NHAN X1
 CHO 100ms
 KIEM D70=0 Y3=0
 
-KICH_BAN 4. Mất điện giữa chu trình: thông số và số đếm còn, máy đứng yên
+KICH_BAN NT4. Mất điện giữa chu trình: thông số và số đếm còn, máy đứng yên
 NHAN X0
 CHO_DEN HCD0=1 TOI_DA 3s
 CHO_DEN Y1=1 TOI_DA 3s
@@ -63,7 +63,7 @@ MAT_DIEN
 KIEM_SUOT 2s M20=0 Y0=0 Y1=0
 KIEM HD0=3 HD1=30 HCD0=1 D300=0
 
-KICH_BAN 5. Chưa cài thông số: không chạy, báo mã 5, nạp mặc định thì chạy được
+KICH_BAN NT5. Chưa cài thông số: không chạy, báo mã 5, nạp mặc định thì chạy được
 DAT HD0=0
 NHAN X0
 CHO 100ms
@@ -75,7 +75,7 @@ NHAN X0
 CHO 100ms
 KIEM M20=1
 
-KICH_BAN 6. Quá tải motor: dừng, báo mã 4
+KICH_BAN NT6. Quá tải motor: dừng, báo mã 4
 NHAN X0
 CHO 300ms
 DAT X7=0

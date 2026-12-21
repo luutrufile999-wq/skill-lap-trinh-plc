@@ -1,12 +1,21 @@
 # BÀN GIAO — <tên máy> · phiên bản <v…> · ngày <…>
 
 ## 1. File giao
-- `chuong-trinh.txt` — chương trình dạng danh sách lệnh (<cách đưa vào phần mềm, theo hồ sơ PLC>)
-- `ghi-chu-dia-chi.csv` — ghi chú địa chỉ để nhập vào phần mềm (Export một lần để khớp cột)
-- `io.csv` — bảng đấu dây vào/ra
-- (nếu khách chọn xem mô phỏng trực quan) `chuong-trinh-bao-cao.html` — báo cáo trực quan: kết quả soát lỗi, biểu đồ thời gian từng kịch bản (mở bằng trình duyệt, không cần mạng)
-- (nếu khách chọn) Bảng điều khiển ảo để tự bấm thử: mở bộ bằng Claude Code, gõ "mở bảng điều khiển <tên máy>" (hoặc `python .claude/skills/lap-trinh-plc/scripts/bang_dieu_khien.py du-an/<tên máy>/chuong-trinh.txt --plc <hồ sơ> --io du-an/<tên máy>/io.csv --kb du-an/<tên máy>/kich-ban.kb`)
-- <HMI: file .xjp — mở bản sao, Compile, Simulation trước khi nạp>
+| File | Nội dung | Có |
+|---|---|---|
+| `DAC-TA.html` | Bản đặc tả máy đã duyệt, có lưu đồ (phiên bản <…>) | có |
+| `chuong-trinh.txt` | Chương trình gốc, có ghi chú tiếng Việt | có |
+| `chuong-trinh-xdppro.txt` / `-gxworks2.txt` | Bản dán vào phần mềm (chú thích không dấu) | có |
+| `<ten>.xdp` / `<ten>-chu-thich.xdp` | Project XDPPro đã kiểm cú pháp, bản có chú thích địa chỉ | <nếu đã làm bước 7.2> |
+| `DAU-DAY.html`, `VAT-TU.md` | Sơ đồ, hướng dẫn đấu dây, danh sách vật tư | <nếu khách chọn 7.1> |
+| `HUONG-DAN-VAN-HANH.html` | Hướng dẫn cho công nhân, in dán cạnh máy | <nếu khách chọn 7.5> |
+| `<…>.xjp` | Màn HMI (mở bản sao, Compile, Simulation trước khi nạp) | <nếu có HMI> |
+| `chuong-trinh-bao-cao.html` | Báo cáo mô phỏng có biểu đồ thời gian | <nếu khách chọn 7.4> |
+| `io.csv`, `chu-thich-dia-chi.csv` | Bảng vào/ra, chú thích địa chỉ (mở bằng Excel) | có |
+
+## 1b. Đưa vào phần mềm và nạp PLC (khách tự làm)
+- Đưa code vào XDPPro / GX Works2: <AI đã làm, file .xdp ở trên / theo hướng dẫn mục 2B của references/dua-code-vao-phan-mem.md — chép các bước vào đây>.
+- Nạp xuống PLC: <chép các bước mục 4 của references/dua-code-vao-phan-mem.md, thay tên file>.
 
 ## 2. Kết quả tự kiểm
 - Soát lỗi: 0 lỗi, <n> cảnh báo đã xử lý (xem NHAT-KY.md)

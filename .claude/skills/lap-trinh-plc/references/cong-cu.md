@@ -6,6 +6,10 @@
 |---|---|
 | `scripts/kiem_tra.py` | Soát lỗi chương trình: cú pháp, toán hạng, địa chỉ, cấu trúc, cuộn kép, 16/32 bit, sườn, I/O, an toàn |
 | `scripts/mo_phong.py` | PLC ảo chạy theo vòng quét + chạy kịch bản thử |
+| `scripts/dac_ta.py` | **Bản đặc tả máy**: tạo hồ sơ, kiểm đủ/khớp, xuất trang có lưu đồ, ghi duyệt |
+| `scripts/phan_cung.py` | Hướng dẫn đấu dây + sơ đồ + vật tư từ `io.csv` và model PLC |
+| `scripts/xuat_phan_mem.py` | Bản dán XDPPro / GX Works2, chú thích địa chỉ, thêm chú thích vào bản sao `.xdp` |
+| `scripts/trang_html.py` | Tài liệu `.md` → trang `.html` đẹp, in PDF được |
 | `scripts/bao_cao_html.py` | **Báo cáo trực quan** (.html): kết quả soát lỗi + biểu đồ thời gian từng kịch bản |
 | `scripts/bang_dieu_khien.py` | **Bảng điều khiển ảo** trên trình duyệt: bấm nút, xem đèn, timer, bước máy chạy thật |
 | `scripts/bat_dau.py` | Kiểm máy, tự thử công cụ, liệt kê dự án (màn bắt đầu) |
@@ -69,6 +73,30 @@ Cú pháp kịch bản: xem phần đầu `mo_phong.py` và mẫu `templates/ho-
 
 Điều PLC ảo làm giống PLC thật: quét từ trên xuống, ngõ vào đọc đầu vòng quét, cuộn kép thì chỗ sau thắng, sườn nhớ theo từng lệnh, timer theo đơn vị của từng hãng, counter theo sườn, vùng giữ khi `MAT_DIEN`, nhiều END nối tiếp, CJ/CALL/FOR/STL/MC, trục xung (Xinje theo sườn, FX phải giữ điều kiện, cờ bận, vị trí 32 bit).
 Gần đúng / không có: ZRN (coi về gốc sau 0,5 s với Xinje), Modbus (luôn thành công, không có dữ liệu thật), PID, đếm tốc độ cao (đặt HSCD bằng `DAT`), lệnh ghi "KHÔNG hỗ trợ" trong báo cáo. Báo cáo luôn liệt kê các lệnh này: nói lại với khách.
+
+## 0. Bản đặc tả máy (DAC-TA.md)
+
+```
+python <SKILL>/scripts/dac_ta.py tao   du-an/<may> --ten "Máy …"     # tạo hồ sơ từ mẫu, không ghi đè
+python <SKILL>/scripts/dac_ta.py kiem  du-an/<may> [--io f.csv --kb f.kb]
+python <SKILL>/scripts/dac_ta.py html  du-an/<may>                    # DAC-TA.html có lưu đồ
+python <SKILL>/scripts/dac_ta.py duyet du-an/<may>                    # chỉ khi kiểm sạch
+```
+- Bảng bước (mục 6): cột `Bước | Tên bước | Ngõ ra bật | Chờ điều kiện | Sang bước | Quá giờ | Lỗi`. Mỗi dòng một đường chuyển; bước nhiều đường đi → nhiều dòng, dòng sau để trống "Bước".
+- Kiểm: chỗ `<…>` chưa điền, câu hỏi `CHỜ` (mục 13), bước đích không có, quá giờ thiếu mã lỗi, mã lỗi không có ở mục 9, X/Y không có trong io.csv, tiêu chí NTx chưa có kịch bản `KICH_BAN NTx. …`, **sửa sau khi duyệt** (dấu kiểm nội dung).
+- Mã thoát `kiem`: 0 = SẴN SÀNG VIẾT CODE.
+
+## 0b. Phần cứng, đưa vào phần mềm, tài liệu in
+
+```
+python <SKILL>/scripts/phan_cung.py du-an/<may> [--model XD3-16T-E] [--io f.csv] [--ghi-de]
+python <SKILL>/scripts/xuat_phan_mem.py ban-dan   du-an/<may> --plc xinje-xd
+python <SKILL>/scripts/xuat_phan_mem.py chu-thich du-an/<may> --plc xinje-xd
+python <SKILL>/scripts/xuat_phan_mem.py them-chu-thich du-an/<may>/<f>.xdp --plc xinje-xd
+python <SKILL>/scripts/trang_html.py du-an/<may>/HUONG-DAN-VAN-HANH.md
+```
+- `phan_cung.py` không ghi đè `DAU-DAY.md` / `VAT-TU.md` đã có (AI đã sửa tay); `DAU-DAY.html` luôn tạo lại từ `DAU-DAY.md`.
+- Cách đưa vào XDPPro, nạp PLC: `references/dua-code-vao-phan-mem.md`.
 
 ## 4. Báo cáo trực quan (giao cho khách)
 

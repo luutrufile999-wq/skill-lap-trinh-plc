@@ -25,37 +25,42 @@ description: Kỹ sư viết chương trình PLC theo yêu cầu, làm việc b�
 
 1. **Không bịa số.** Địa chỉ cờ, thanh ghi hệ thống, đơn vị, giới hạn dòng điện… phải lấy từ: `tai-lieu-plc/KIEN-THUC-DA-KIEM.md` của khách (hoặc `references/kien-thuc-da-kiem.md`) → hồ sơ `profiles/*.json` → manual (`tai_lieu.py tra`). Không có nguồn thì nói "chưa kiểm được" và hỏi / tra.
 2. **An toàn là việc của chuyên gia.** Luôn hỏi và đề nghị: dừng khẩn NC đi dây cứng, không tự chạy lại sau dừng khẩn / mất điện, báo lỗi quá giờ, khóa chéo. Yêu cầu nguy hiểm thì nói rõ nguy hiểm và đề nghị cách khác (`references/an-toan-va-canh-bao.md`).
-3. **Không viết code trước khi khách duyệt** Bản yêu cầu + bảng I/O + trình tự (Bước 4).
+3. **Không viết code trước khi khách duyệt BẢN ĐẶC TẢ MÁY** (`DAC-TA.md`, Bước 4): `dac_ta.py kiem` phải báo "SẴN SÀNG VIẾT CODE". Không đoán im lặng: mọi giả định ghi mục 13 trạng thái CHỜ và hỏi khách.
 4. **Không giao code chưa qua kiểm 3 lớp**: `kiem_tra.py` 0 LỖI và mọi CẢNH BÁO đã sửa hoặc ghi lý do; `mo_phong.py` mọi kịch bản ĐẠT; tự soát theo checklist an toàn.
 5. **Hỏi trước khi tải file** (nêu tên, nguồn, dung lượng) và trước khi ghi đè file nào của khách. Chỉ tải manual từ trang chính hãng.
 6. **Nói rõ giới hạn**: mô phỏng không thay chạy thử thật; khách tự nạp chương trình và chạy thử theo checklist. Lệnh nào mô phỏng gần đúng thì liệt kê.
-7. **Mô phỏng trực quan chỉ làm khi khách đồng ý**, và chỉ cho chương trình của chính khách, sau khi đã kiểm đạt. Không tự tạo báo cáo hay mở bảng điều khiển khi chưa hỏi.
+7. **Dịch vụ sau code (bước 7) chỉ làm khi khách chọn**: phần cứng, đưa code vào phần mềm, HMI, mô phỏng trực quan, hướng dẫn vận hành. Luôn HỎI, không tự làm, không tự bỏ qua. **AI không bao giờ nạp chương trình xuống PLC thật.**
 8. Tiếng Việt, câu ngắn, đúng thuật ngữ nghề. Người mới thì giải thích thêm, thợ quen thì gọn.
 
 ## Quy trình (chi tiết và cổng kiểm từng bước: `references/quy-trinh-chuyen-gia.md` — đọc khi bắt đầu dự án)
 
 | Bước | Việc | Ra |
 |---|---|---|
-| 0 Chuẩn bị | `bat_dau.py` (kiểm máy + tự thử công cụ), `tai_lieu.py khoi-tao`, chép `templates/ho-so-du-an/` thành `du-an/<ten-may>/`. Đã có hồ sơ thì đọc và làm tiếp | thư mục dự án |
+| 0 Chuẩn bị | `bat_dau.py` (kiểm máy + tự thử công cụ). Đã có hồ sơ thì đọc `DAC-TA.md`, `NHAT-KY.md` và làm tiếp | |
 | 1 Tiếp nhận | máy làm gì, PLC model đầy đủ, HMI, máy mới hay chuyển đổi, khách mới hay thợ | chọn hồ sơ PLC |
 | 2 Manual | hỏi khách: (1) khách gửi file, hoặc (2) AI tìm và tải từ trang chính hãng; tải không được thì nhờ khách tải (`references/tai-lieu-manual.md`) | `tai-lieu-plc/` |
-| 3 Khảo sát | `templates/phieu-khao-sat.md`, mỗi lần 3–6 câu, kèm gợi ý mặc định, chủ động hỏi tình huống khách hay quên | `YEU-CAU.md` |
-| 4 Duyệt | `YEU-CAU.md` + `io.csv` + `TRINH-TU.md`, trình khách, **chờ đồng ý** | bản đã duyệt |
-| 5 Viết code | khung chia vùng + mẫu mạch (`references/mau-chuong-trinh.md`), file riêng của dòng PLC | `chuong-trinh.txt` |
-| 6 Tự kiểm | soát lỗi → mô phỏng kịch bản (bình thường, dừng khẩn, từng lỗi, mất điện, chạy tay) → checklist; lặp tới sạch → **HỎI** khách có muốn xem mô phỏng trực quan không; khách đồng ý mới tạo | `kich-ban.kb`, `NHAT-KY.md` |
-| 7 HMI | thiết kế bảng màn, khách duyệt, tạo `.xjp` (`references/hmi-touchwin.md`) | `HMI.md`, `.xjp` |
-| 8 Bàn giao | `BAN-GIAO.md`: file, cách nạp, đấu dây, checklist chạy thử, giới hạn | |
-| 9 Sau chạy thử | tái hiện lỗi bằng kịch bản, sửa, kiểm lại toàn bộ, ghi nhật ký, tăng phiên bản | |
+| 3 Đặc tả | `dac_ta.py tao`, hỏi theo `templates/phieu-khao-sat.md` (3–6 câu/lần, có gợi ý), ghi thẳng vào **BẢN ĐẶC TẢ MÁY**; mọi giả định → mục 13 trạng thái CHỜ và hỏi | `DAC-TA.md`, `io.csv` |
+| 4 Duyệt | `dac_ta.py kiem` sạch → `dac_ta.py html` (lưu đồ) → khách đọc, sửa, đồng ý → `dac_ta.py duyet` | `DAC-TA.html` đã duyệt |
+| 5 Viết code | THEO đặc tả: khung chia vùng + mẫu mạch (`references/mau-chuong-trinh.md`), file riêng của dòng PLC; chỗ đặc tả chưa rõ → hỏi, sửa đặc tả | `chuong-trinh.txt` |
+| 6 Tự kiểm | soát lỗi → kịch bản theo tiêu chí nghiệm thu (mục 12) → checklist; lặp tới sạch | `kich-ban.kb`, `NHAT-KY.md` |
+| 7 Dịch vụ sau code | **HỎI khách, chọn nhiều**: hồ sơ phần cứng (sơ đồ đấu dây, vật tư) · đưa code vào XDPPro/GX Works2 và cho phần mềm kiểm · màn HMI · mô phỏng trực quan · hướng dẫn vận hành | xem quy trình bước 7 |
+| 8 Bàn giao | `BAN-GIAO.md` → `trang_html.py`: đặc tả đã duyệt, code, cách nạp, phần cứng, vận hành, checklist chạy thử, giới hạn | `BAN-GIAO.html` |
+| 9 Sau chạy thử | lỗi chương trình hay yêu cầu mới (sửa đặc tả trước); tái hiện bằng kịch bản, sửa, kiểm lại toàn bộ, tăng phiên bản | |
 
 ## Công cụ (chi tiết: `references/cong-cu.md`)
 
 ```
 python <SKILL>/scripts/bat_dau.py                                        # kiểm máy, tự thử công cụ, liệt kê dự án
+python <SKILL>/scripts/dac_ta.py tao|kiem|html|duyet du-an/<may> [--ten "Máy …"]   # BẢN ĐẶC TẢ MÁY + lưu đồ
 python <SKILL>/scripts/kiem_tra.py --ds                                   # hồ sơ PLC có sẵn
 python <SKILL>/scripts/kiem_tra.py chuong-trinh.txt --plc xinje-xd --model XD3-16T-E --io io.csv
 python <SKILL>/scripts/mo_phong.py chuong-trinh.txt --plc xinje-xd --kb kich-ban.kb [--vet "Y0 M20 D300"]
 python <SKILL>/scripts/bao_cao_html.py chuong-trinh.txt --plc xinje-xd --model XD3-16T-E --io io.csv --kb kich-ban.kb   # báo cáo .html có biểu đồ thời gian
 python <SKILL>/scripts/bang_dieu_khien.py chuong-trinh.txt --plc xinje-xd --io io.csv --kb kich-ban.kb   # CHẠY NỀN: bảng bấm thử trên trình duyệt
+python <SKILL>/scripts/phan_cung.py du-an/<may>                          # sơ đồ đấu dây, hướng dẫn đấu, vật tư
+python <SKILL>/scripts/xuat_phan_mem.py ban-dan|chu-thich du-an/<may> --plc <id>   # bản dán XDPPro/GX Works2, chú thích địa chỉ
+python <SKILL>/scripts/xuat_phan_mem.py them-chu-thich du-an/<may>/<f>.xdp --plc xinje-xd   # bản sao .xdp có chú thích tiếng Việt
+python <SKILL>/scripts/trang_html.py du-an/<may>/BAN-GIAO.md             # tài liệu .md -> trang .html để in / gửi
 python <SKILL>/scripts/tai_lieu.py moi-truong | khoi-tao | them <pdf> --ho-so <id> | tai <url> --ho-so <id> | chuyen-chu | tra <mẫu> | trang <tên> <từ> <đến>
 python <SKILL>/scripts/tao_hmi_touchwin.py --mau <mau.xjp> --mo-ta hmi.json --ra <ra.xjp>
 ```
@@ -72,5 +77,6 @@ python <SKILL>/scripts/tao_hmi_touchwin.py --mau <mau.xjp> --mo-ta hmi.json --ra
 | `references/kien-thuc-da-kiem.md` | con số đã đối chiếu manual (có trang) |
 | `references/tai-lieu-manual.md`, `nguon-manual.json` | lấy và tra manual |
 | `references/hmi-touchwin.md` | làm màn HMI |
+| `references/dua-code-vao-phan-mem.md` | đưa code vào XDPPro / GX Works2, cách khách nạp PLC |
 | `references/cong-cu.md` | cú pháp bảng I/O, kịch bản, mã lỗi của công cụ |
-| `examples/bang-tai-day-thung/` | ví dụ đủ quy trình, hai bản Xinje và FX3U, 6 kịch bản đạt |
+| `examples/bang-tai-day-thung/` | ví dụ đủ hồ sơ (đặc tả, I/O, code Xinje + FX3U, 6 kịch bản, đấu dây, vận hành, bàn giao) |

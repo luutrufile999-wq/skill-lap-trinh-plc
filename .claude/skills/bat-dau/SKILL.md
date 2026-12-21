@@ -44,10 +44,10 @@ Dùng skill `lap-trinh-plc` và làm theo `references/quy-trinh-chuyen-gia.md` c
 
 | Chọn | Vào |
 |---|---|
-| 1 | Bước 1 Tiếp nhận (tạo `du-an/<ten-may>/` sau khi biết tên máy) |
+| 1 | Bước 1 Tiếp nhận; biết tên máy thì `dac_ta.py tao du-an/<ten-may> --ten "…"` và đi theo bước 3–4 (bản đặc tả, khách duyệt) |
 | 2 | Bước 1, đánh dấu "chuyển đổi", xin file cũ; đọc `references/chuyen-doi-fx3u-xinje.md` |
 | 3 | Chạy `kiem_tra.py` (và `mo_phong.py` nếu đủ thông tin) trên code khách gửi, báo lỗi dễ hiểu trước, rồi mới hỏi thêm |
 | 4 | Bước 7 HMI; cần chương trình PLC + file `.xjp` mẫu của khách |
-| 5 | Đọc `YEU-CAU.md`, `NHAT-KY.md` của dự án, tóm tắt đang ở đâu, làm tiếp — không hỏi lại điều đã chốt |
+| 5 | Đọc `DAC-TA.md` (hồ sơ cũ: `YEU-CAU.md`), `NHAT-KY.md` của dự án, tóm tắt đang ở đâu, làm tiếp — không hỏi lại điều đã chốt |
 | 6 | Tóm tắt ngắn `examples/bang-tai-day-thung/`: yêu cầu → bảng I/O → code → 6 kịch bản thử. Không tự tạo giao diện. Chỉ khi khách hỏi muốn xem mô phỏng trực quan của ví dụ thì mới làm như bước 6.4 của quy trình (báo cáo lưu ở `du-an/_vi-du/`, KHÔNG ghi vào `.claude/`). Sau đó mời khách quay lại làm máy của mình (mục 1–3) |
 | 7 | `references/tai-lieu-manual.md` |

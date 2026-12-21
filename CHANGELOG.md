@@ -1,5 +1,24 @@
 # Nhật ký thay đổi
 
+## 0.4.0 — 21/12/2026 (bản đặc tả máy, dịch vụ sau code, hồ sơ phần cứng)
+
+Sửa theo phiên thử máy ép nắp chai: AI không hỏi HMI (câu bị gộp, khách trả lời "theo gợi ý" thì bỏ qua), tự giả định "không HMI, không đếm" rồi viết code; không đề nghị đưa code vào XDPPro; không có hướng dẫn đấu dây; CSV lỗi tiếng Việt khi mở bằng Excel; bảng điều khiển ảo không giữ được hai nút; nút Nạp lại không chạy trong khung của app.
+
+- **Bản đặc tả máy** `DAC-TA.md` (14 mục) thay `YEU-CAU.md` + `TRINH-TU.md`: thông tin chung, mô tả máy, nguyên tắc vận hành, thiết bị, I/O, chế độ + bảng cho phép, bảng bước, tình huống đặc biệt, an toàn, báo lỗi, thông số, HMI, tiêu chí nghiệm thu, câu hỏi còn mở, lịch sử duyệt.
+- `dac_ta.py`: `tao` (hồ sơ dự án, CSV có BOM), `kiem` (chưa điền, câu CHỜ, bước đích, quá giờ ↔ mã lỗi, X/Y ↔ io.csv, tiêu chí ↔ kịch bản, sửa sau khi duyệt), `html` (trang trình bày có **lưu đồ vẽ tự động**: bước, điều kiện, đường quay lại, nhánh lỗi quá giờ), `duyet` (ghi ngày + dấu kiểm nội dung).
+- Quy tắc mới: không viết code khi `dac_ta.py kiem` chưa báo "SẴN SÀNG VIẾT CODE"; không đoán im lặng (giả định → mục 13 CHỜ, hỏi); câu "theo gợi ý" chỉ chốt câu đã có gợi ý; luôn hỏi HMI, đếm, chạy tay, mất điện, dừng khẩn, cách báo lỗi.
+- **Bước 7 — dịch vụ sau code**, AI hỏi khách chọn: hồ sơ phần cứng, đưa code vào phần mềm, HMI, mô phỏng trực quan, hướng dẫn vận hành.
+- `phan_cung.py`: hướng dẫn đấu dây từng chân + **sơ đồ nguyên lý** + vật tư, từ io.csv và model (Xinje NPN/PNP, transistor/rơ-le; FX3U sink/source qua S/S, MT/ES sink, MT/ESS source — FX-HW tr.50, tr.180, tr.244). Cảnh báo cảm biến sai loại.
+- `xuat_phan_mem.py`: bản dán XDPPro (chú thích dòng không dấu, chỉ ở đầu mạch / GROUP — theo cách đã chạy với XDPPro 3.8.0), danh sách chú thích địa chỉ, thêm chú thích tiếng Việt vào **bản sao** `.xdp` (giữ nguyên định dạng zip của XDPPro, không ghi đè).
+- `references/dua-code-vao-phan-mem.md`: AI tự đưa code vào XDPPro bằng điều khiển máy tính hoặc hướng dẫn khách; cách khách nạp PLC; gặp hộp khôi phục project của khách thì dừng và hỏi. GX Works2: CHƯA KIỂM.
+- `trang_html.py`: tài liệu .md → trang .html in được (bàn giao, vận hành, đấu dây).
+- Mẫu mới: `HUONG-DAN-VAN-HANH.md`; `BAN-GIAO.md` liệt kê đủ file giao; phiếu khảo sát viết lại theo 14 mục đặc tả.
+- Bảng điều khiển ảo: nút 📌 giữ nút nhấn (bấm nhiều nút cùng lúc, ví dụ hai tay); hỏi xác nhận và thông báo ngay trên trang (không dùng hộp của trình duyệt).
+- CSV mẫu và ví dụ có BOM (Excel đọc đúng tiếng Việt).
+- Ví dụ băng tải đủ hồ sơ: `DAC-TA.md` (đã duyệt), `DAU-DAY.md`, `VAT-TU.md`, `HUONG-DAN-VAN-HANH.md`, `BAN-GIAO.md`; kịch bản đặt tên NT1–NT6.
+- `bat_dau.py` tự thử thêm công cụ đặc tả; liệt kê dự án theo trạng thái đặc tả.
+- Sổ kiến thức: thêm FX3U MT/ES sink, MT/ESS source (FX-HW tr.50, tr.244).
+
 ## 0.3.1 — 19/12/2026
 
 - Mô phỏng trực quan **chỉ làm khi khách đồng ý**: chương trình của khách kiểm đạt xong, AI báo kết quả rồi hỏi khách muốn xem báo cáo, bảng điều khiển ảo, cả hai, hay không cần. Không chọn thì không tạo gì (nguyên tắc bắt buộc số 7 trong `SKILL.md`, bước 6.4 của quy trình).

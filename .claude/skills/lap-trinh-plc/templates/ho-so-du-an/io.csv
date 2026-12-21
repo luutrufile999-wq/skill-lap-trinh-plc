@@ -1,4 +1,4 @@
-dia_chi,ten,loai,vai_tro,ghi_chu
+﻿dia_chi,ten,loai,vai_tro,ghi_chu
 X0,Nút Start,vao,,NO
 X1,Nút Stop / Reset,vao,,NO
 X2,Dừng khẩn,vao,dung_khan|nc,nút nấm NC; đi dây cứng cắt nguồn cơ cấu

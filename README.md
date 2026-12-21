@@ -1,15 +1,20 @@
 # Bộ lập trình PLC cho Claude Code (tiếng Việt)
 
 **Tải về → giải nén → mở thư mục bằng Claude Code → gõ `bắt đầu`.** Bộ tự kiểm tra máy, tự chạy thử công cụ, rồi dẫn bạn từng bước như làm việc với một **kỹ sư nhận viết chương trình PLC theo yêu cầu**. Bạn chỉ việc mô tả máy. AI sẽ:
-1. **Hỏi khảo sát** từng nhóm câu như người đi xem máy, kèm gợi ý sẵn để bạn chỉ cần đồng ý.
+1. **Hỏi khảo sát** từng nhóm câu như người đi xem máy, kèm gợi ý sẵn để bạn chỉ cần đồng ý, và **lập BẢN ĐẶC TẢ MÁY**: mô tả máy, nguyên tắc vận hành, thiết bị, chế độ, **lưu đồ chu trình (vẽ tự động)**, tình huống đặc biệt, an toàn, bảng lỗi, thông số, HMI, tiêu chí nghiệm thu. Điều gì AI tự đoán đều ghi thành câu hỏi và hỏi lại bạn. **Bạn duyệt bản đặc tả rồi AI mới viết code**, nên không hiểu nhầm ý.
 2. **Cảnh báo an toàn** như người làm nghề: dừng khẩn đi dây cứng, không tự chạy lại sau mất điện, báo lỗi kẹt, khóa chéo, NPN/PNP, ngõ ra rơ-le hay transistor…
-3. **Lập bảng I/O và trình tự** để bạn duyệt **trước khi** viết code.
-4. **Viết chương trình** theo khung chia vùng rõ ràng, có ghi chú tiếng Việt.
+3. **Lập bảng I/O** theo đúng thiết bị, kèm trong bản đặc tả.
+4. **Viết chương trình THEO bản đặc tả**, khung chia vùng rõ ràng, có ghi chú tiếng Việt. Kịch bản thử viết từ tiêu chí nghiệm thu bạn đã duyệt.
 5. **Tự kiểm tra 3 lớp** cho tới khi sạch:
    - **soát lỗi**: cú pháp, toán hạng, địa chỉ ngoài vùng/ngoài model, cuộn dây kép, timer dùng trùng, lẫn 16/32 bit, lệnh thiếu sườn, đối chiếu bảng I/O, dừng khẩn;
    - **mô phỏng**: PLC ảo chạy theo vòng quét và chạy các kịch bản thử (chạy bình thường, dừng khẩn, kẹt cơ cấu, mất điện…);
    - **tự soát** theo checklist an toàn.
-6. **Mô phỏng trực quan — nếu bạn muốn**: chương trình của bạn kiểm đạt xong, AI hỏi bạn có muốn xem không, bạn đồng ý thì AI mới tạo:
+6. **Code đạt xong, AI hỏi bạn muốn làm tiếp gì** (chọn nhiều):
+   - **Hồ sơ phần cứng**: sơ đồ đấu dây, hướng dẫn đấu từng chân (NPN/PNP, COM, diode, dừng khẩn cắt cứng), danh sách vật tư;
+   - **Đưa code vào XDPPro** và cho XDPPro kiểm lại (AI tự làm trên máy bạn nếu có quyền điều khiển máy tính, hoặc hướng dẫn bạn làm). **AI không bao giờ nạp xuống PLC thật**;
+   - **Màn HMI** Xinje TouchWin;
+   - **Hướng dẫn vận hành** cho công nhân, in dán cạnh máy;
+   - **Mô phỏng trực quan**:
    - **báo cáo trực quan** (một file `.html`, mở bằng trình duyệt, không cần mạng, gửi Zalo/email được): kết luận ĐẠT/KHÔNG ĐẠT, **biểu đồ thời gian** từng kịch bản (ngõ vào, ngõ ra, bước máy, timer, counter…), rê chuột xem giá trị từng lúc, chỗ sai tô đỏ;
    - **bảng điều khiển ảo** trên trình duyệt: bấm nút Start/Stop, đập dừng khẩn, gạt cảm biến, nhập thông số, xem đèn ngõ ra sáng, timer chạy, bước máy đổi theo thời gian thật; có nút **Mất điện**, chạy chậm / nhanh, chạy từng vòng quét, và **phát lại từng kịch bản thử như xem phim**. Chạy đúng PLC ảo đã dùng để kiểm.
 7. **Bàn giao**: file chương trình, cách đưa vào phần mềm, bảng đấu dây, checklist chạy thử (kèm báo cáo trực quan nếu bạn đã chọn xem).
@@ -17,7 +22,7 @@
 
 Bạn vẫn là người **nạp chương trình và chạy thử trên máy thật**.
 
-## Hỗ trợ ở bản 0.3
+## Hỗ trợ ở bản 0.4
 
 | PLC | Phần mềm | Mức |
 |---|---|---|

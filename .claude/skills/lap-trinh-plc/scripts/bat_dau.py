@@ -20,7 +20,7 @@ import sys
 THU_MUC = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(THU_MUC)
 VI_DU = os.path.join(SKILL, 'examples', 'bang-tai-day-thung')
-PHIEN_BAN = '0.3.1'
+PHIEN_BAN = '0.4.0'
 
 THU = [
     ('Xinje XD3-16T-E',
@@ -44,12 +44,25 @@ def buoc_du_an(d):
     co = set(os.listdir(d))
     if 'BAN-GIAO.md' in co and _da_dien(os.path.join(d, 'BAN-GIAO.md')):
         return 'đã bàn giao (bước 8–9)'
-    if any(f.startswith('chuong-trinh') for f in co):
+    if any(f.endswith('.xdp') for f in co) or 'DAU-DAY.md' in co:
+        return 'đang làm dịch vụ sau code (bước 7)'
+    if any(f.startswith('chuong-trinh') and f.endswith('.txt') for f in co):
         return 'đã có code (bước 5–6)'
+    if 'DAC-TA.md' in co:
+        try:
+            t = open(os.path.join(d, 'DAC-TA.md'), encoding='utf-8').read()
+        except OSError:
+            t = ''
+        m = re.search(r'\|\s*Trạng thái\s*\|([^|\n]*)\|', t)
+        tt = (m.group(1).strip() if m else '')
+        if 'DUYỆT' in tt.upper():
+            return 'đặc tả đã duyệt, chờ viết code (bước 5)'
+        cho = len(re.findall(r'\|\s*CHỜ\s*\|', t))
+        return 'đang lập bản đặc tả (bước 3–4)%s' % (', còn %d câu hỏi chờ khách' % cho if cho else '')
     if 'TRINH-TU.md' in co and _da_dien(os.path.join(d, 'TRINH-TU.md')):
-        return 'đang lập bảng I/O, trình tự (bước 4)'
+        return 'hồ sơ kiểu cũ: đang lập trình tự (bước 4)'
     if 'YEU-CAU.md' in co and _da_dien(os.path.join(d, 'YEU-CAU.md')):
-        return 'đang khảo sát (bước 3)'
+        return 'hồ sơ kiểu cũ: đang khảo sát (bước 3)'
     return 'mới tạo (bước 1)'
 
 
@@ -114,6 +127,14 @@ def main():
             print('    --- chi tiết ---')
             print('    ' + (r1 + r2)[-1500:].replace('\n', '\n    '))
             viec.append('công cụ chạy sai trên %s: tải lại bộ công cụ, hoặc báo lỗi ở trang GitHub' % ten)
+
+    # 3a. bản đặc tả của ví dụ (công cụ đặc tả + lưu đồ)
+    m4, r4 = chay(['dac_ta.py', 'kiem', '.', '--io', 'io-xinje.csv', '--kb', 'kich-ban-xinje.kb'])
+    ok4 = m4 == 0 and 'SẴN SÀNG VIẾT CODE' in r4
+    print('  %-22s đặc tả máy + kiểm tiêu chí nghiệm thu → %s' % ('Bản đặc tả', 'OK' if ok4 else 'HỎNG'))
+    if not ok4:
+        print('    ' + r4[-800:].replace('\n', '\n    '))
+        viec.append('công cụ bản đặc tả chạy sai: tải lại bộ, hoặc báo lỗi ở trang GitHub')
 
     # 3b. giao diện trực quan: tạo thử báo cáo HTML vào thư mục tạm, kiểm đủ file giao diện
     import tempfile

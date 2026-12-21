@@ -37,6 +37,7 @@
 | Transistor: dòng | 5–30 VDC; **0,3 A/điểm**, 0,5 A/4 điểm | 5–30 VDC; **0,5 A/điểm**, 0,8 A/chung 4 điểm | XD-HW tr.131; FX-HW tr.71, tr.253 |
 | Tải cảm DC | Gắn diode song song cuộn hút: chịu áp ngược 5–10 lần áp tải, dòng thuận lớn hơn dòng tải | (chưa ghi trang) | XD-HW tr.130 |
 | Tải cảm AC | Gắn mạch RC: tụ ≈ 0,1 µF, trở 100–200 Ω | (chưa ghi trang) | XD-HW tr.130 |
+| Transistor sink / source | Model có chữ T (ví dụ XD3-16T-E) là transistor NPN: tải đấu +24V → tải → Y, chân COM về 0V (theo sơ đồ đấu ra XD3; đối chiếu nhãn PLC) | **MT/ES = transistor sink** (dòng tải chảy VÀO chân Y, COM là cực −); **MT/ESS = transistor source** (dòng chảy RA chân Y, chân chung là +V) | XD-HW (sơ đồ 5); FX-HW tr.50, tr.244 |
 
 ## 3. Phát xung (servo / step)
 

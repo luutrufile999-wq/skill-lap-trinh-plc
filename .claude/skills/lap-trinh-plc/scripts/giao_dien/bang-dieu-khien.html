@@ -85,6 +85,14 @@ body { min-width: 360px; }
 .luu-y { margin-top: 12px; }
 .trong { color: var(--chu-nhat); font-size: 13px; padding: 6px 0; }
 .khoa .chi-song { pointer-events: none; opacity: .45; }
+.ghim { margin-left: 4px; padding: 5px 7px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-size: 12px; color: #64748b; }
+.ghim.bat { background: #2563eb; border-color: #2563eb; color: #fff; }
+.cum-nut { display: flex; align-items: center; }
+.hop-hoi { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); z-index: 30; display: flex; align-items: center; justify-content: center; }
+.hop-hoi > div { background: #fff; border-radius: 12px; padding: 18px 20px; max-width: 420px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.hop-hoi p { margin: 0 0 14px; font-size: 15px; }
+.hop-hoi .nut-hang { display: flex; gap: 8px; justify-content: flex-end; }
+.thong-bao { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #991b1b; color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 31; font-size: 14px; max-width: 90vw; }
 .mat-ket-noi { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, .7); color: #fff; z-index: 20; align-items: center; justify-content: center; text-align: center; font-size: 18px; padding: 20px; }
 .mat-ket-noi.hien { display: flex; }
 </style>
@@ -179,7 +187,7 @@ body { min-width: 360px; }
 
   function gui(d) {
     return fetch('/api/lenh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
-      .then(function (r) { return r.json(); }).then(function (k) { if (!k.ok) alert(k.loi || 'Lỗi'); hoi(); })
+      .then(function (r) { return r.json(); }).then(function (k) { if (!k.ok) thongBao(k.loi || 'Lỗi'); hoi(); })
       .catch(function () {});
   }
   function giaTri(ten) {
@@ -247,9 +255,9 @@ body { min-width: 360px; }
         dk.onclick = function () { gui({ lenh: 'dat', ten: t.ten, gt: GT[t.ten] ? 0 : 1 }); };
         cap_nhat_ui[t.ten] = function (v) { dk.classList.toggle('tac', !v); dk.textContent = v ? 'Bình thường' : 'TÁC ĐỘNG'; den.classList.toggle('bat', !!v); den.style.background = v ? BieuDo.MAU.vao : ''; };
       } else if (t.kieu_nut === 'nhan') {
-        dk = the('button', 'nut-bam chi-song', 'Nhấn');
-        dk.title = 'Nút nhấn: giữ chuột là nhấn, thả ra là nhả.';
-        nutNhan(dk, t.ten);
+        var nn = the('button', 'nut-bam chi-song', 'Nhấn');
+        nn.title = 'Nút nhấn: giữ chuột là nhấn, thả ra là nhả. Bấm 📌 để giữ luôn (khi cần bấm nhiều nút cùng lúc, ví dụ hai tay).';
+        dk = nutNhan(nn, t.ten);
         cap_nhat_ui[t.ten] = function (v) { den.classList.toggle('bat', !!v); den.style.background = v ? BieuDo.MAU.vao : ''; };
       } else {
         dk = the('button', 'cong-tac chi-song');
@@ -290,8 +298,8 @@ body { min-width: 360px; }
         if (t.kieu_nut === 'giu') {
           nb = the('button', 'cong-tac chi-song');
           nb.onclick = function () { gui({ lenh: 'dat', ten: t.ten, gt: GT[t.ten] ? 0 : 1 }); };
-        } else nutNhan(nb, t.ten);
-        h.appendChild(nb);
+          h.appendChild(nb);
+        } else h.appendChild(nutNhan(nb, t.ten));
         cap_nhat_ui[t.ten] = function (v) { den.classList.toggle('bat', !!v); den.style.background = v ? mau : ''; if (nb.classList.contains('cong-tac')) nb.classList.toggle('bat', !!v); };
       } else if (t.kieu === 'counter' || t.kieu === 'timer') {
         var hs = the('span', 'o-so', '0'); h.appendChild(hs); den.style.visibility = 'hidden';
@@ -361,16 +369,44 @@ body { min-width: 360px; }
     if (!tc.length && !buoc.length) $('khu-buoc').appendChild(the('div', 'trong', 'Không có bước máy / timer / counter có tên. Ghi chú "M20 = máy đang chạy" trong chương trình để hiện ở đây.'));
   }
 
+  var ds_ghim = [];
   function nutNhan(nut, ten) {
-    var dang = false;
-    function xuong(e) { e.preventDefault(); if (dang) return; dang = true; nut.classList.add('dang'); try { nut.setPointerCapture(e.pointerId); } catch (x) {} gui({ lenh: 'nhan', ten: ten }); }
-    function len() { if (!dang) return; dang = false; nut.classList.remove('dang'); gui({ lenh: 'nha', ten: ten }); }
+    var dang = false, ghim = false;
+    var cum = the('span', 'cum-nut');
+    var g = the('button', 'ghim chi-song', '📌');
+    g.title = 'Giữ nút này luôn ở trạng thái nhấn (bấm lần nữa để nhả). Dùng khi phải bấm nhiều nút cùng lúc.';
+    function datGhim(v, gui_lenh) {
+      ghim = v; g.classList.toggle('bat', v); nut.classList.toggle('dang', v);
+      if (gui_lenh) gui({ lenh: v ? 'nhan' : 'nha', ten: ten });
+      if (!v) dang = false;
+    }
+    g.onclick = function () { datGhim(!ghim, true); };
+    ds_ghim.push(function () { datGhim(false, false); });
+    function xuong(e) { e.preventDefault(); if (ghim) { datGhim(false, true); return; } if (dang) return; dang = true; nut.classList.add('dang'); try { nut.setPointerCapture(e.pointerId); } catch (x) {} gui({ lenh: 'nhan', ten: ten }); }
+    function len() { if (!dang || ghim) return; dang = false; nut.classList.remove('dang'); gui({ lenh: 'nha', ten: ten }); }
     nut.addEventListener('pointerdown', xuong);
     nut.addEventListener('pointerup', len);
     nut.addEventListener('pointercancel', len);
     nut.addEventListener('lostpointercapture', len);
     nut.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); e.stopPropagation(); if (!dang) { dang = true; nut.classList.add('dang'); gui({ lenh: 'nhan', ten: ten }); } } });
     nut.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); len(); } });
+    cum.appendChild(nut); cum.appendChild(g);
+    return cum;
+  }
+
+  function hoiXacNhan(chu, dong_y) {
+    var o = the('div', 'hop-hoi'), k = the('div');
+    k.appendChild(the('p', '', chu));
+    var hang = the('div', 'nut-hang');
+    var khong = the('button', 'nut', 'Không'), co = the('button', 'nut chinh', 'Đồng ý');
+    khong.onclick = function () { o.remove(); };
+    co.onclick = function () { o.remove(); dong_y(); };
+    hang.appendChild(khong); hang.appendChild(co); k.appendChild(hang); o.appendChild(k);
+    document.body.appendChild(o); co.focus();
+  }
+  function thongBao(chu) {
+    var t = the('div', 'thong-bao', chu); document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 4500);
   }
 
   // ------------------------------------------------------------ cập nhật
@@ -447,6 +483,7 @@ body { min-width: 360px; }
     fetch('/api/trang-thai?sau=' + song.seq + '&phien=' + song.phien).then(function (r) { return r.json(); }).then(function (d) {
       dang_hoi = false; loi_lien = 0; $('mat-ket-noi').classList.remove('hien');
       if (d.lam_moi) {
+        if (d.phien !== song.phien) ds_ghim.forEach(function (f) { f(); });
         LS = d.lich_su || {}; nhat_ky = [];
         for (var ten in LS) { var m = LS[ten]; for (var i = 1; i < m.length; i++) themNhatKy(m[i][0], ten, m[i][1], m[i - 1][1]); }
         nhat_ky.sort(function (a, b) { return a[0] - b[0]; });
@@ -479,7 +516,7 @@ body { min-width: 360px; }
   // ------------------------------------------------------------ phát lại kịch bản
   function batDauPhat(i) {
     fetch('/api/kich-ban/' + i).then(function (r) { return r.json(); }).then(function (kb) {
-      if (kb.loi) { alert(kb.loi); return; }
+      if (kb.loi) { thongBao(kb.loi); return; }
       var nk = [];
       for (var ten in kb.du_lieu) { var m = kb.du_lieu[ten]; for (var j = 1; j < m.length; j++) { var luu = nhat_ky; nhat_ky = nk; themNhatKy(m[j][0], ten, m[j][1], m[j - 1][1]); nhat_ky = luu; } }
       nk.sort(function (a, b) { return a[0] - b[0]; });
@@ -523,15 +560,15 @@ body { min-width: 360px; }
   $('nut-buoc').onclick = function () { gui({ lenh: 'buoc', n: 1 }); };
   $('toc-do').onchange = function () { if (phat) { phat.toc_do = +this.value; return; } gui({ lenh: 'toc_do', gt: +this.value }); };
   $('nut-mat-dien').onclick = function () { gui({ lenh: 'mat_dien' }); };
-  $('nut-nap-lai').onclick = function () { if (confirm('Nạp lại từ đầu? Mọi giá trị trên PLC ảo về như lúc mới nạp chương trình.')) gui({ lenh: 'khoi_dong_lai' }); };
+  $('nut-nap-lai').onclick = function () { hoiXacNhan('Nạp lại từ đầu? Mọi giá trị trên PLC ảo về như lúc mới nạp chương trình.', function () { gui({ lenh: 'khoi_dong_lai' }); }); };
   $('mo-hinh').onchange = function () { gui({ lenh: 'mo_hinh', bat: this.checked }); };
-  $('nut-tat').onclick = function () {
-    if (!confirm('Tắt bảng điều khiển ảo?')) return;
+  $('nut-tat').onclick = function () { hoiXacNhan('Tắt bảng điều khiển ảo?', tatBang); };
+  function tatBang() {
     fetch('/api/lenh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lenh: 'tat' }) }).finally(function () {
       document.body.innerHTML = '<div style="padding:40px;font-size:18px;text-align:center">Đã tắt bảng điều khiển ảo. Có thể đóng trang này.</div>';
       clearInterval(dongHo);
     });
-  };
+  }
   $('an-khong-doi').onchange = veBieuDo;
   $('cua-so').onchange = veBieuDo;
   document.addEventListener('keydown', function (e) {
