@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 0.4.1 — 23/12/2026 (bản đầu đăng công khai)
+
+- README: nói rõ phần nào còn thử nghiệm (AI tự đưa code vào XDPPro, màn HMI), phần nào chưa kiểm trên máy thật (dán vào GX Works2, chạy trên PLC thật); cập nhật danh sách file, công cụ.
+
 ## 0.4.0 — 21/12/2026 (bản đặc tả máy, dịch vụ sau code, hồ sơ phần cứng)
 
 Sửa theo phiên thử máy ép nắp chai: AI không hỏi HMI (câu bị gộp, khách trả lời "theo gợi ý" thì bỏ qua), tự giả định "không HMI, không đếm" rồi viết code; không đề nghị đưa code vào XDPPro; không có hướng dẫn đấu dây; CSV lỗi tiếng Việt khi mở bằng Excel; bảng điều khiển ảo không giữ được hai nút; nút Nạp lại không chạy trong khung của app.

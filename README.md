@@ -1,6 +1,7 @@
 # Bộ lập trình PLC cho Claude Code (tiếng Việt)
 
 **Tải về → giải nén → mở thư mục bằng Claude Code → gõ `bắt đầu`.** Bộ tự kiểm tra máy, tự chạy thử công cụ, rồi dẫn bạn từng bước như làm việc với một **kỹ sư nhận viết chương trình PLC theo yêu cầu**. Bạn chỉ việc mô tả máy. AI sẽ:
+
 1. **Hỏi khảo sát** từng nhóm câu như người đi xem máy, kèm gợi ý sẵn để bạn chỉ cần đồng ý, và **lập BẢN ĐẶC TẢ MÁY**: mô tả máy, nguyên tắc vận hành, thiết bị, chế độ, **lưu đồ chu trình (vẽ tự động)**, tình huống đặc biệt, an toàn, bảng lỗi, thông số, HMI, tiêu chí nghiệm thu. Điều gì AI tự đoán đều ghi thành câu hỏi và hỏi lại bạn. **Bạn duyệt bản đặc tả rồi AI mới viết code**, nên không hiểu nhầm ý.
 2. **Cảnh báo an toàn** như người làm nghề: dừng khẩn đi dây cứng, không tự chạy lại sau mất điện, báo lỗi kẹt, khóa chéo, NPN/PNP, ngõ ra rơ-le hay transistor…
 3. **Lập bảng I/O** theo đúng thiết bị, kèm trong bản đặc tả.
@@ -11,16 +12,15 @@
    - **tự soát** theo checklist an toàn.
 6. **Code đạt xong, AI hỏi bạn muốn làm tiếp gì** (chọn nhiều):
    - **Hồ sơ phần cứng**: sơ đồ đấu dây, hướng dẫn đấu từng chân (NPN/PNP, COM, diode, dừng khẩn cắt cứng), danh sách vật tư;
-   - **Đưa code vào XDPPro** và cho XDPPro kiểm lại (AI tự làm trên máy bạn nếu có quyền điều khiển máy tính, hoặc hướng dẫn bạn làm). **AI không bao giờ nạp xuống PLC thật**;
-   - **Màn HMI** Xinje TouchWin;
+   - **Đưa code vào XDPPro** và cho XDPPro kiểm lại: hướng dẫn bạn từng bước, hoặc AI tự làm trên máy bạn nếu có quyền điều khiển máy tính (**thử nghiệm**). GX Works2: có bản lệnh và hướng dẫn, **cách dán chưa kiểm trên máy thật**. **AI không bao giờ nạp xuống PLC thật**;
+   - **Màn HMI** Xinje TouchWin (thử nghiệm);
    - **Hướng dẫn vận hành** cho công nhân, in dán cạnh máy;
    - **Mô phỏng trực quan**:
-   - **báo cáo trực quan** (một file `.html`, mở bằng trình duyệt, không cần mạng, gửi Zalo/email được): kết luận ĐẠT/KHÔNG ĐẠT, **biểu đồ thời gian** từng kịch bản (ngõ vào, ngõ ra, bước máy, timer, counter…), rê chuột xem giá trị từng lúc, chỗ sai tô đỏ;
-   - **bảng điều khiển ảo** trên trình duyệt: bấm nút Start/Stop, đập dừng khẩn, gạt cảm biến, nhập thông số, xem đèn ngõ ra sáng, timer chạy, bước máy đổi theo thời gian thật; có nút **Mất điện**, chạy chậm / nhanh, chạy từng vòng quét, và **phát lại từng kịch bản thử như xem phim**. Chạy đúng PLC ảo đã dùng để kiểm.
-7. **Bàn giao**: file chương trình, cách đưa vào phần mềm, bảng đấu dây, checklist chạy thử (kèm báo cáo trực quan nếu bạn đã chọn xem).
-8. **Làm màn HMI** Xinje TouchWin (thử nghiệm).
+     - **báo cáo trực quan** (một file `.html`, mở bằng trình duyệt, không cần mạng, gửi Zalo/email được): kết luận ĐẠT/KHÔNG ĐẠT, **biểu đồ thời gian** từng kịch bản (ngõ vào, ngõ ra, bước máy, timer, counter…), rê chuột xem giá trị từng lúc, chỗ sai tô đỏ;
+     - **bảng điều khiển ảo** trên trình duyệt: bấm nút Start/Stop, đập dừng khẩn, gạt cảm biến, nhập thông số, xem đèn ngõ ra sáng, timer chạy, bước máy đổi theo thời gian thật; có nút **Mất điện**, chạy chậm / nhanh, chạy từng vòng quét, và **phát lại từng kịch bản thử như xem phim**. Chạy đúng PLC ảo đã dùng để kiểm.
+7. **Bàn giao**: bản đặc tả đã duyệt, file chương trình, cách đưa vào phần mềm, checklist chạy thử, và các tài liệu bạn đã chọn ở bước 6.
 
-Bạn vẫn là người **nạp chương trình và chạy thử trên máy thật**.
+Bạn vẫn là người **nạp chương trình và chạy thử trên máy thật**. Các ví dụ và chương trình trong bộ đã kiểm bằng PLC ảo, **chưa chạy trên máy thật**.
 
 ## Hỗ trợ ở bản 0.4
 
@@ -63,7 +63,7 @@ Bộ sẽ tự:
 - liệt kê các dự án đang làm dở và đang ở bước nào;
 - đưa danh sách việc để bạn chọn: viết chương trình máy mới, chuyển FX3U ↔ Xinje, kiểm tra / sửa chương trình có sẵn, làm màn HMI, làm tiếp dự án, xem ví dụ mẫu, quản lý manual.
 
-Mỗi máy có một thư mục hồ sơ `du-an/<ten-may>/`: yêu cầu, bảng I/O, trình tự, chương trình, kịch bản thử, nhật ký, biên bản bàn giao. Hôm sau mở lại và gõ `bắt đầu`, chọn "làm tiếp" là AI làm tiếp từ chỗ dừng.
+Mỗi máy có một thư mục hồ sơ `du-an/<ten-may>/`: bản đặc tả (có lưu đồ), bảng I/O, chương trình, kịch bản thử, nhật ký, đấu dây, hướng dẫn vận hành, biên bản bàn giao. Hôm sau mở lại và gõ `bắt đầu`, chọn "làm tiếp" là AI làm tiếp từ chỗ dừng.
 
 ## Cấu trúc thư mục
 
@@ -75,8 +75,9 @@ CLAUDE.md                 dặn việc cho AI (Claude tự đọc khi mở thư 
     SKILL.md              quy trình và nguyên tắc của kỹ sư
     references/           kiến thức: quy trình, an toàn, mẫu mạch, từng dòng PLC, chuyển đổi, manual, HMI
     profiles/             hồ sơ PLC (vùng nhớ, model, lệnh, bẫy) cho bộ soát lỗi và mô phỏng
-    scripts/              bat_dau.py, kiem_tra.py, mo_phong.py, bao_cao_html.py, bang_dieu_khien.py,
-                          tai_lieu.py, tao_hmi_touchwin.py; giao_dien/ (trang báo cáo, bảng điều khiển)
+    scripts/              bat_dau.py, dac_ta.py, kiem_tra.py, mo_phong.py, bao_cao_html.py, bang_dieu_khien.py,
+                          phan_cung.py, xuat_phan_mem.py, trang_html.py, tai_lieu.py, tao_hmi_touchwin.py;
+                          giao_dien/ (trang báo cáo, bảng điều khiển)
     templates/            phiếu khảo sát, mẫu hồ sơ dự án
     examples/             ví dụ đủ quy trình (Xinje + FX3U)
 du-an/                    hồ sơ các máy của bạn (tự tạo)
